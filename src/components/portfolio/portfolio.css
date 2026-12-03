@@ -1,17 +1,26 @@
 .portfolio {
     position: relative;
+    /* (1 + 항목 수) 화면 높이. --pcount는 App.jsx의 .container에서 넘겨 준다.
+       안쪽 .pList·.pItem·section과 같은 svh 단위여야 모바일에서 스냅 지점이 맞는다. */
+    height: calc(var(--pcount, 7) * 100vh);
+    height: calc(var(--pcount, 7) * 100svh);
+    /* 진행 원(.pProgress)의 원래 자리가 섹션들 뒤라 다음 섹션으로 80px 삐져나온다 — 세로만 자른다.
+       가로는 여기서 자르면 .container 폭에서 잘려 전폭 슬라이드가 깎이므로 #root에서 자른다(index.css). */
+    overflow-y: clip;
   }
-  
+
   .pList {
     position: sticky;
     top: 0;
     display: flex;
     height: 100vh;
+    height: 100svh;
     width: max-content;
   }
-  
+
   .pItem {
     height: 100vh;
+    height: 100svh;
     width: 100vw;
     overflow: hidden;
     display: flex;
@@ -98,8 +107,10 @@
     display: block;
   }
 
-  .pImg:hover img {
-    transform: scale(1.05);
+  @media (hover: hover) {
+    .pImg:hover img {
+      transform: scale(1.05);
+    }
   }
 
   .pImgOverlay {
@@ -121,12 +132,14 @@
     line-height: 1;
   }
 
-  .pImg:hover .pImgOverlay {
-    opacity: 1;
-  }
+  @media (hover: hover) {
+    .pImg:hover .pImgOverlay {
+      opacity: 1;
+    }
 
-  .pImg:hover .pImgOverlay span {
-    transform: translateY(0);
+    .pImg:hover .pImgOverlay span {
+      transform: translateY(0);
+    }
   }
 
   .pText {
@@ -224,9 +237,11 @@
     transition: background 0.2s ease, border-color 0.2s ease;
   }
 
-  .pStackItem:hover {
-    background: rgba(255, 255, 255, 0.11);
-    border-color: rgba(255, 255, 255, 0.2);
+  @media (hover: hover) {
+    .pStackItem:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
   }
 
   .pStackItem img {
@@ -256,13 +271,15 @@
     transition: transform 0.3s ease;
   }
 
-  .pLink:hover {
-    background-color: #dd4c62;
-    border-color: #dd4c62;
-  }
+  @media (hover: hover) {
+    .pLink:hover {
+      background-color: #dd4c62;
+      border-color: #dd4c62;
+    }
 
-  .pLink:hover span {
-    transform: translateX(5px);
+    .pLink:hover span {
+      transform: translateX(5px);
+    }
   }
   
   @media (max-width: 1536px) {
@@ -277,7 +294,9 @@
     }
   }
   
-  @media (max-width: 1024px) {
+  /* 세로형 화면(폰·세로 태블릿)만 위아래 배치로 바꾼다.
+     가로형 태블릿(1024x768)은 좌우 배치가 남는 높이에 더 잘 맞는다. */
+  @media (max-width: 1024px) and (orientation: portrait) {
     .pItem {
       flex-direction: column;
       gap: 30px;
@@ -286,6 +305,13 @@
     .pImg,
     .pText {
       width: 80%;
+    }
+
+    /* 이미지 높이를 화면 높이의 42%로 제한해 텍스트 몫을 확보한다 */
+    .pImg {
+      width: min(80%, calc(42vh * 1.6));
+      width: min(80%, calc(42svh * 1.6));
+      flex-shrink: 0;
     }
 
     .pText h1 {
@@ -306,6 +332,11 @@
     .pImg,
     .pText {
       width: 90%;
+    }
+
+    .pImg {
+      width: min(90%, calc(42vh * 1.6));
+      width: min(90%, calc(42svh * 1.6));
     }
 
     .pText {
@@ -329,5 +360,71 @@
     .pProgress {
       width: 50px;
       height: 50px;
+    }
+  }
+  /* 낮은 세로 화면(320x568, 360x640 등): 이미지를 더 줄이고 설명을 4줄로 제한 */
+  @media (max-width: 768px) and (max-height: 700px) and (orientation: portrait) {
+    .pImg {
+      width: min(90%, calc(32vh * 1.6));
+      width: min(90%, calc(32svh * 1.6));
+    }
+
+    .pText p {
+      font-size: 14px;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .pProgress {
+      display: none;
+    }
+  }
+
+  /* 가로로 돌린 폰(844x390, 667x375 등): 좌우 배치로 되돌리고 텍스트를 압축 */
+  @media (orientation: landscape) and (max-height: 540px) {
+    .pItem {
+      flex-direction: row;
+      gap: 24px;
+      padding: 0 24px;
+    }
+
+    .pImg {
+      width: 42%;
+      flex-shrink: 0;
+    }
+
+    .pText {
+      width: 50%;
+      gap: 8px;
+    }
+
+    .pText h1 {
+      font-size: 24px;
+    }
+
+    .pText p {
+      font-size: 13px;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .pStackItem {
+      font-size: 10px;
+      padding: 3px 8px;
+    }
+
+    .pLink {
+      padding: 8px 18px;
+      font-size: 13px;
+    }
+
+    .pProgress {
+      display: none;
     }
   }

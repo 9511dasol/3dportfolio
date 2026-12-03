@@ -132,7 +132,10 @@
     gap: 8px;
     justify-content: space-between;
     align-items: end;
-    margin-bottom: 240px;
+    /* 큰 화면(높이 880px 이상)은 기존 240px 그대로, 노트북처럼 낮은 화면에서는
+       줄어들어 아래 Contact 버튼이 잘리지 않게 한다 */
+    margin-bottom: clamp(24px, calc(100vh - 640px), 240px);
+    margin-bottom: clamp(24px, calc(100svh - 640px), 240px);
 }
 
 .bubble {
@@ -171,6 +174,7 @@
 }
 
 .contactLink {
+    flex-shrink: 0;
     margin-bottom: 50px;
     cursor: pointer;
     transition: transform 0.3s ease;
@@ -210,6 +214,13 @@
     }
 }
 
+/* 1025~1279px: 열 폭이 496px 안팎이라 72px이면 스크롤바·글꼴(macOS)에 따라 'Han.'이 한 줄 더 떨어진다 */
+@media (max-width: 1279px) {
+    .hTitle {
+        font-size: 64px;
+    }
+}
+
 @media (max-width: 1280px) {
     .bg {
         height: 60%;
@@ -237,6 +248,13 @@
 
     .hTitle {
         font-size: 64px;
+    }
+}
+
+/* 769~1023px은 열 폭이 368px뿐이라 64px 제목이 3줄로 깨진다 */
+@media (max-width: 1023px) {
+    .hTitle {
+        font-size: 52px;
     }
 }
 
@@ -285,5 +303,37 @@
 
     .hTitle {
         font-size: 48px;
+    }
+}
+/* 아주 좁은 폰(320px대)에서 48px 제목이 3줄로 깨지는 것을 막는다 */
+@media (max-width: 374px) {
+    .hTitle {
+        font-size: 40px;
+    }
+}
+
+/* 가로로 돌린 폰(844x390 등): 오른쪽 열은 SNS와 Contact 버튼만 남기고, 제목을 줄인다 */
+@media (orientation: landscape) and (max-height: 540px) {
+    .hTitle {
+        margin-top: 24px;
+        font-size: 40px;
+    }
+
+    .scroll {
+        margin-bottom: 16px;
+    }
+
+    .bubbleContainer,
+    .certificate {
+        display: none;
+    }
+
+    .contactLink {
+        margin-bottom: 16px;
+    }
+
+    .contactButton > svg {
+        width: 110px;
+        height: 110px;
     }
 }

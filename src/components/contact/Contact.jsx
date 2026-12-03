@@ -64,7 +64,10 @@ function Contact() {
       );
   };
 
-  const isInView = useInView(ref, { margin: "-200px" });
+  // 고정 px 여백(-200px)은 좌우에도 적용돼 폭 400px 이하 폰에서 폼이 투명한 채로 남을 수 있다.
+  // 비율(amount)은 섹션이 화면보다 훨씬 길면 충족되지 않으므로, 아래쪽만 20% 줄인 여백으로 판정한다.
+  // once: 한 번 나타난 폼은 다시 숨지 않는다(벗어날 때마다 입력값이 지워지는 문제도 함께 막는다).
+  const isInView = useInView(ref, { margin: "0px 0px -20% 0px", once: true });
 
   useEffect(() => {
     setName("");
@@ -88,6 +91,7 @@ function Contact() {
             <label htmlFor="user_username">이름</label>
             <input
               type="text"
+              id="user_username"
               name="user_username"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -98,6 +102,7 @@ function Contact() {
             <label htmlFor="user_email">이메일</label>
             <input
               type="email"
+              id="user_email"
               name="user_email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -108,6 +113,7 @@ function Contact() {
             <label htmlFor="user_message">내용</label>
             <textarea
               rows={10}
+              id="user_message"
               name="user_message"
               value={message}
               onChange={(e) => setMessage(e.target.value)}

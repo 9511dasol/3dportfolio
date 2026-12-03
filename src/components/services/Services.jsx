@@ -49,8 +49,9 @@ const services = [
 function Services() {
   const [cur, setCur] = useState(0);
   const ref = useRef();
-  const isInView = useInView(ref, { margin: "-200px" });
-  // margin is 애니메이션의 시작 위치를 정하는 위치다.
+  // 고정 px 여백(-200px)은 상하뿐 아니라 좌우에도 적용돼, 폭·높이 400px 이하 화면에서는
+  // 판정 영역이 0이 되어 애니메이션이 시작되지 않을 수 있다. 화면 비율 기준으로 판정한다.
+  const isInView = useInView(ref, { amount: 0.3 });
   return (
     <div className="services" ref={ref}>
       <div className="sSection left">

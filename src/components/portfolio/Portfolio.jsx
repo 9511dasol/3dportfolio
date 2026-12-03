@@ -141,7 +141,8 @@ const Portfolio = () => {
   );
 
   return (
-    <div className="portfolio" ref={ref} style={{ height: `${(1 + items.length) * 100}vh` }}>
+    // 높이는 CSS(.portfolio, --pcount)에서 svh 단위로 지정 — 안쪽 트랙·섹션과 단위를 맞춰 스냅 위치가 어긋나지 않게 한다.
+    <div className="portfolio" ref={ref}>
       <motion.div className="pList" style={{ x: xTranslate }}>
         <div
           className="empty"

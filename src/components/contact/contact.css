@@ -1,4 +1,10 @@
-.contact {
+#contact {
+    /* 폼 진입 애니메이션(x: 100px, 자식까지 누적 200px)이 문서 폭을 넓혀
+       모바일에서 화면이 축소되는 것을 막는다. clip은 세로 방향에 영향이 없다. */
+    overflow-x: clip;
+  }
+
+  .contact {
     height: 100%;
     display: flex;
     gap: 100px;
@@ -14,6 +20,8 @@
   }
   
   .cSection:last-child {
+    /* 위아래 margin 50px만큼 높이를 빼서 섹션 아래로 넘치지 않게 한다 */
+    height: calc(100% - 100px);
     background-color: rgba(2, 2, 45, 0.187);
     margin: 50px 0px;
     padding: 50px;
@@ -38,6 +46,7 @@
     border-radius: 10px;
     background-color: rgba(255, 255, 255, 0.05);
     color: #fff;
+    font-family: inherit;
     font-size: 14px;
     outline: none;
     resize: none;
@@ -69,7 +78,7 @@
   }
 
   label {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -89,10 +98,12 @@
     transition: background-color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
   }
 
-  .formButton:hover {
-    background-color: #c93d53;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(221, 76, 98, 0.35);
+  @media (hover: hover) {
+    .formButton:hover {
+      background-color: #c93d53;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(221, 76, 98, 0.35);
+    }
   }
 
   .formButton:active {
@@ -101,30 +112,76 @@
   }
   
   @media (max-width: 1280px) {
-    .form {
+    /* 기존 .form 선택자는 대상이 없어 적용되지 않았다 */
+    .cSection form {
       width: 100%;
     }
   }
-  
+
   @media (max-width: 1024px) {
     .contact {
       gap: 30px;
     }
   }
-  
-  @media (max-width: 768px) {
+
+  /* 낮은 데스크톱 창(높이 700 이하): 2열은 유지하고 폼만 압축한다 */
+  @media (min-width: 1024px) and (max-height: 700px) {
+    .cSection form {
+      padding: 32px;
+      gap: 14px;
+    }
+
+    textarea {
+      height: clamp(96px, 22vh, 200px);
+    }
+  }
+
+  /* iOS Safari는 16px 미만 입력칸에 포커스하면 화면을 확대한다 */
+  @media (max-width: 1023px) {
+    input,
+    textarea {
+      font-size: 16px;
+    }
+  }
+
+  /* 폰·세로 태블릿(≤1023px)과 가로로 돌린 폰: 폼 한 열만 두고, 섹션 높이를 내용에 맞춘다.
+     769~1023px에서 2열을 유지하면 입력칸 안쪽 폭이 148px까지 좁아진다. */
+  @media (max-width: 1023px), (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
+    #contact {
+      height: auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      /* 내용이 화면보다 클 수 있어 가운데가 아니라 위쪽에 맞춰 스냅한다 */
+      scroll-snap-align: start;
+    }
+
     .contact {
       flex-direction: column;
+      justify-content: center;
+      min-height: inherit;
     }
-  
+
     .cSection {
       width: 100%;
     }
-  
+
     .cSection:first-child {
-      height: 70%;
+      height: auto;
+      flex: 1;
     }
+
+    /* 모바일에서는 장식용 일러스트 패널이 너무 작아지고 아래로 넘쳐 숨긴다 */
     .cSection:last-child {
-      height: 30%;
+      display: none;
+    }
+
+    .cSection form {
+      width: min(100%, 560px);
+      padding: clamp(20px, 6vw, 50px);
+      gap: 14px;
+    }
+
+    textarea {
+      height: clamp(96px, 22vh, 200px);
     }
   }

@@ -31,8 +31,28 @@ a {
     margin-right: auto;
   }
 
+/* 포트폴리오 가로 트랙(화면 폭 x 항목 수)과 진입 애니메이션이 문서 폭을 넓히지 않도록
+   화면 전폭 요소에서 자른다. body의 overflow-x:hidden만으로는 모바일 Chrome이 레이아웃 폭을
+   넓혀(최대 4배) 화면 전체가 축소된다. clip은 스크롤 컨테이너를 만들지 않아 sticky가 유지된다. */
+#root {
+    overflow-x: clip;
+}
+
+/* LazyLoad 자리표시자: 로드 전에는 한 화면 높이를 차지하고, 로드 후에는 내용만큼 늘어난다 */
+.lazySlot {
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.lazyPortfolio {
+    min-height: calc(var(--pcount, 7) * 100vh);
+    min-height: calc(var(--pcount, 7) * 100svh);
+}
+
 section {
     height: 100vh;
+    /* 모바일 주소창·툴바가 보이는 상태의 실제 높이 기준 (지원 브라우저만 적용) */
+    height: 100svh;
     scroll-snap-align: center;
     /* 섹션의 가운데로 이동 */
 }
