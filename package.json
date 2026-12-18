@@ -9,7 +9,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
     "@react-three/drei": "^9.120.0",
     "@react-three/fiber": "^8.17.10",
     "boxicons": "^2.1.4",

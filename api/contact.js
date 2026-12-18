@@ -1,0 +1,135 @@
+/**
+ * 문의 메일 발송 — Vercel 서버 함수 (POST /api/contact)
+ *
+ * 브라우저는 메일 서비스를 직접 부르지 않는다. 키(RESEND_API_KEY)는 서버 환경변수에만
+ * 있고 번들에 들어가지 않는다. 예전 EmailJS 방식은 키가 브라우저에 노출됐다.
+ *
+ * 환경변수 (Vercel → Settings → Environment Variables)
+ *   RESEND_API_KEY  Resend API 키 (필수)
+ *   CONTACT_TO      문의를 받을 주소 (필수)
+ *   CONTACT_FROM    보내는 주소 (선택, 기본값은 Resend 테스트 발신자)
+ */
+
+/* global process */
+
+const LIMITS = { name: 50, email: 120, message: 2000 };
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/**
+ * 아주 단순한 인메모리 요청 상한 — IP당 10분에 5건.
+ *
+ * 서버 함수 인스턴스가 여러 개 뜨면 그만큼 느슨해진다. 그래도 스크립트 하나가
+ * 폼을 연달아 두드리는 뻔한 남용은 막는다. 문의 폼 규모에서는 이 정도면 충분하다.
+ */
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const buckets = new Map();
+
+function consumeRateLimit(key, now = Date.now()) {
+  for (const [k, bucket] of buckets) {
+    if (bucket.resetAt <= now) buckets.delete(k);
+  }
+  const bucket = buckets.get(key);
+  if (!bucket) {
+    buckets.set(key, { count: 1, resetAt: now + WINDOW_MS });
+    return { ok: true };
+  }
+  if (bucket.count >= MAX_PER_WINDOW) {
+    return { ok: false, retryAfter: Math.ceil((bucket.resetAt - now) / 1000) };
+  }
+  bucket.count += 1;
+  return { ok: true };
+}
+
+function clientIp(req) {
+  const forwarded = req.headers["x-forwarded-for"];
+  const first = Array.isArray(forwarded) ? forwarded[0] : forwarded;
+  return first?.split(",")[0].trim() || req.socket?.remoteAddress || "unknown";
+}
+
+/** 입력을 검증하고 정리한다. 문제가 있으면 { error }, 없으면 { value }. */
+export function validateContact(body) {
+  if (!body || typeof body !== "object") return { error: "요청 형식이 올바르지 않습니다." };
+
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  const email = typeof body.email === "string" ? body.email.trim() : "";
+  const message = typeof body.message === "string" ? body.message.trim() : "";
+
+  if (name.length < 2 || name.length > LIMITS.name) {
+    return { error: `이름은 2~${LIMITS.name}자로 입력해 주세요.` };
+  }
+  // 줄바꿈이 들어간 주소는 메일 헤더를 조작하려는 입력이다.
+  if (email.length > LIMITS.email || /[\r\n]/.test(email) || !EMAIL_PATTERN.test(email)) {
+    return { error: "이메일 주소를 확인해 주세요." };
+  }
+  if (message.length < 2 || message.length > LIMITS.message) {
+    return { error: `내용은 2~${LIMITS.message}자로 입력해 주세요.` };
+  }
+  return { value: { name: name.replace(/[\r\n]+/g, " "), email, message } };
+}
+
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
+    return res.status(405).json({ error: "POST 요청만 받습니다." });
+  }
+
+  let body = req.body;
+  if (typeof body === "string") {
+    try {
+      body = JSON.parse(body);
+    } catch {
+      return res.status(400).json({ error: "요청 형식이 올바르지 않습니다." });
+    }
+  }
+
+  // 허니팟: 사람 눈에 안 보이는 칸이 채워져 있으면 봇이다. 성공한 척하고 버린다.
+  if (body && typeof body.company === "string" && body.company.trim() !== "") {
+    return res.status(200).json({ ok: true });
+  }
+
+  const { value, error } = validateContact(body);
+  if (error) return res.status(400).json({ error });
+
+  const apiKey = process.env.RESEND_API_KEY;
+  const to = process.env.CONTACT_TO;
+  if (!apiKey || !to) {
+    console.error("[contact] RESEND_API_KEY 또는 CONTACT_TO 환경변수가 없습니다.");
+    return res.status(503).json({ error: "메일 발송이 아직 설정되지 않았습니다." });
+  }
+
+  const limit = consumeRateLimit(clientIp(req));
+  if (!limit.ok) {
+    res.setHeader("Retry-After", String(limit.retryAfter));
+    return res.status(429).json({ error: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요." });
+  }
+
+  try {
+    const upstream = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: process.env.CONTACT_FROM || "Portfolio <onboarding@resend.dev>",
+        to: [to],
+        reply_to: value.email,
+        subject: `[포트폴리오 문의] ${value.name}`,
+        // HTML 이 아니라 text 로 보낸다 — 입력값을 이스케이프할 일이 없다.
+        text: `보낸 사람: ${value.name} <${value.email}>\n\n${value.message}`,
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+
+    if (!upstream.ok) {
+      // 상류 오류 내용은 로그에만 남기고 브라우저에는 내보내지 않는다.
+      console.error("[contact] Resend 응답 오류", upstream.status, await upstream.text());
+      return res.status(502).json({ error: "메일을 보내지 못했습니다. 잠시 후 다시 시도해 주세요." });
+    }
+    return res.status(200).json({ ok: true });
+  } catch (err) {
+    console.error("[contact] 발송 실패", err);
+    return res.status(502).json({ error: "메일을 보내지 못했습니다. 잠시 후 다시 시도해 주세요." });
+  }
+}

@@ -111,6 +111,72 @@
     box-shadow: none;
   }
   
+  .formButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .formButton:focus-visible,
+  .contactLinks a:focus-visible,
+  .formStatus a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  input[aria-invalid="true"],
+  textarea[aria-invalid="true"] {
+    border-color: #ff8fa0;
+  }
+
+  .formError,
+  .formSuccess {
+    font-size: 13px;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+
+  .formError {
+    color: #ff8fa0;
+  }
+
+  .formSuccess {
+    color: #8fe3b0;
+  }
+
+  .formStatus:empty {
+    display: none;
+  }
+
+  .formStatus a,
+  .contactLinks a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .contactLinks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+  }
+
+  .contactEmail {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .contactSub {
+    display: inline-flex;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
   @media (max-width: 1280px) {
     /* 기존 .form 선택자는 대상이 없어 적용되지 않았다 */
     .cSection form {
@@ -185,3 +251,11 @@
       height: clamp(96px, 22vh, 200px);
     }
   }
+/* 허니팟 칸: 사람에게는 보이지 않고 봇만 채운다 */
+.formHoneypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

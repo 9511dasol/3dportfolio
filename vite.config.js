@@ -13,7 +13,6 @@ export default defineConfig({
           'three-core': ['three'],
           'three-react': ['@react-three/fiber', '@react-three/drei'],
           'motion': ['motion'],
-          'emailjs': ['@emailjs/browser'],
         },
       },
     },
