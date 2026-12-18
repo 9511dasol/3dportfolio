@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import "./portfolio.css";
 import { motion, useInView, useScroll, useTransform } from "motion/react";
-import items from "../../data/projects.json";
+import {
+  MAIN_PROJECTS,
+  NUM_PORTFOLIO_ITEMS,
+  OTHER_PROJECTS,
+} from "./portfolioConstants";
 
 const imgVariants = {
   initial: {
@@ -38,10 +42,26 @@ const textVariants = {
   },
 };
 
+const LINK_LABELS = {
+  service: "서비스 보기",
+  code: "코드 보기",
+};
+
+const linkLabel = (item) => LINK_LABELS[item.linkType] ?? LINK_LABELS.service;
+
+const StackChips = ({ list }) =>
+  list.map((tech) => (
+    <div className="pStackItem" key={tech.name}>
+      {tech.icon && <img src={tech.icon} alt="" />}
+      <span>{tech.name}</span>
+    </div>
+  ));
+
 const ListItem = ({ item, index }) => {
-  const ref = useRef();
+  const ref = useRef(null);
   const isInView = useInView(ref, { margin: "-100px", once: true });
   const [imgLoaded, setImgLoaded] = useState(false);
+  const info = [item.period, item.team, item.role].filter(Boolean);
 
   return (
     <div className="pItem" ref={ref}>
@@ -52,16 +72,17 @@ const ListItem = ({ item, index }) => {
         href={item.link}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={`${item.title} ${linkLabel(item)} (새 창)`}
       >
         {!imgLoaded && <div className="pImgSkeleton" />}
         <img
           src={item.img}
-          alt={item.title}
+          alt={`${item.title} 화면 캡처`}
           loading="lazy"
           onLoad={() => setImgLoaded(true)}
           style={{ opacity: imgLoaded ? 1 : 0, transition: "opacity 0.4s ease" }}
         />
-        <div className="pImgOverlay">
+        <div className="pImgOverlay" aria-hidden="true">
           <span>↗</span>
         </div>
       </motion.a>
@@ -73,38 +94,113 @@ const ListItem = ({ item, index }) => {
         <motion.div variants={textVariants} className="pMeta">
           <span className="pNum">{String(index + 1).padStart(2, "0")}</span>
           {item.category && <span className="pCategory">{item.category}</span>}
-          {item.inProgress && (
+          {item.status && (
             <span className="pBadge">
               <span className="pBadgeDot" />
-              진행중
+              {item.status}
             </span>
           )}
         </motion.div>
-        <motion.h1 variants={textVariants}>{item.title}</motion.h1>
-        <motion.p variants={textVariants}>{item.desc}</motion.p>
-        {item.stack?.length > 0 && (
-          <motion.div variants={textVariants} className="pStack">
-            {item.stack.map((tech) => (
-              <div className="pStackItem" key={tech.name}>
-                {tech.icon && <img src={tech.icon} alt={tech.name} />}
-                <span>{tech.name}</span>
-              </div>
+        <motion.h3 variants={textVariants} className="pTitle">
+          {item.title}
+        </motion.h3>
+        {info.length > 0 && (
+          <motion.div variants={textVariants} className="pInfo">
+            {info.map((text) => (
+              <span key={text}>{text}</span>
             ))}
           </motion.div>
         )}
-        <motion.a
-          variants={textVariants}
-          href={item.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="pLink"
-        >
-          View Project <span>→</span>
-        </motion.a>
+        <motion.p variants={textVariants} className="pDesc">
+          {item.desc}
+        </motion.p>
+        {item.stack?.length > 0 && (
+          <motion.div variants={textVariants} className="pStack">
+            <StackChips list={item.stack} />
+          </motion.div>
+        )}
+        {item.integrated?.length > 0 && (
+          <motion.div variants={textVariants} className="pStack pStackSub">
+            <span className="pStackLabel">{item.integratedLabel ?? "연동"}</span>
+            <StackChips list={item.integrated} />
+          </motion.div>
+        )}
+        {item.link && (
+          <motion.a
+            variants={textVariants}
+            href={item.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pLink"
+          >
+            {linkLabel(item)} <span aria-hidden="true">→</span>
+          </motion.a>
+        )}
       </motion.div>
     </div>
   );
 };
+
+// '그 외 프로젝트' — 작은 카드 여러 개를 한 화면에 모아 보여 준다.
+const OtherList = ({ list, index }) => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { margin: "-100px", once: true });
+
+  return (
+    <div className="pItem pOthers" ref={ref}>
+      <motion.div
+        variants={textVariants}
+        animate={isInView ? "animate" : "initial"}
+        className="pOthersInner"
+      >
+        <motion.div variants={textVariants} className="pMeta">
+          <span className="pNum">{String(index + 1).padStart(2, "0")}</span>
+          <span className="pCategory">Other Projects</span>
+        </motion.div>
+        <motion.h3 variants={textVariants} className="pTitle">
+          그 외 프로젝트
+        </motion.h3>
+        <motion.ul variants={textVariants} className="pOtherGrid">
+          {list.map((item) => (
+            <li className="pOtherCard" key={item.id}>
+              <img
+                className="pOtherThumb"
+                src={item.img}
+                alt={`${item.title} 화면 캡처`}
+                loading="lazy"
+              />
+              <div className="pOtherBody">
+                <div className="pOtherHead">
+                  <h4>{item.title}</h4>
+                  <span className="pOtherPeriod">{item.period}</span>
+                </div>
+                <p>{item.desc}</p>
+                <div className="pOtherFoot">
+                  <span className="pOtherStack">{item.stack.join(" · ")}</span>
+                  {item.link && (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${item.title} ${linkLabel(item)} (새 창)`}
+                    >
+                      {linkLabel(item)} <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </li>
+          ))}
+        </motion.ul>
+      </motion.div>
+    </div>
+  );
+};
+
+const SLIDE_KEYS = [
+  ...MAIN_PROJECTS.map((item) => item.id),
+  ...(OTHER_PROJECTS.length > 0 ? ["others"] : []),
+];
 
 const Portfolio = () => {
   const [containerDistance, setContainerDistance] = useState(0);
@@ -137,28 +233,43 @@ const Portfolio = () => {
   const xTranslate = useTransform(
     scrollYProgress,
     [0, 1],
-    [0, -windowWidth * items.length]
+    [0, -windowWidth * NUM_PORTFOLIO_ITEMS]
   );
 
   return (
     // 높이는 CSS(.portfolio, --pcount)에서 svh 단위로 지정 — 안쪽 트랙·섹션과 단위를 맞춰 스냅 위치가 어긋나지 않게 한다.
     <div className="portfolio" ref={ref}>
       <motion.div className="pList" style={{ x: xTranslate }}>
+        {/* 첫 화면: 구간 제목. 예전에는 빈 화면이어서 다음 스냅 지점까지 두 화면을 한 번에 넘겨야 했다. */}
         <div
           className="empty"
           style={{
             width: windowWidth - containerDistance,
           }}
-        />
-        {items.map((item, idx) => (
-          <ListItem item={item} key={idx} index={idx} />
+        >
+          <div className="pIntro">
+            <h2 className="pIntroTitle">프로젝트</h2>
+            <p className="pIntroHint">
+              아래로 스크롤하면 옆으로 넘어갑니다{" "}
+              <span aria-hidden="true">→</span>
+            </p>
+          </div>
+        </div>
+        {MAIN_PROJECTS.map((item, idx) => (
+          <ListItem item={item} key={item.id} index={idx} />
         ))}
+        {OTHER_PROJECTS.length > 0 && (
+          <OtherList list={OTHER_PROJECTS} index={MAIN_PROJECTS.length} />
+        )}
       </motion.div>
-      {items.map((item, idx) => (
-        <section key={idx} />
+      {/* 제목 화면에도 스냅 지점을 둔다 */}
+      <div className="pSnapStart" aria-hidden="true" />
+      {/* 슬라이드마다 한 화면씩 세로 스크롤 구간(스냅 지점)을 만든다 */}
+      {SLIDE_KEYS.map((key) => (
+        <section key={key} />
       ))}
       <div className="pProgress">
-        <svg width="100%" height="100%" viewBox="0 0 160 160">
+        <svg width="100%" height="100%" viewBox="0 0 160 160" aria-hidden="true">
           <circle
             cx="80"
             cy="80"

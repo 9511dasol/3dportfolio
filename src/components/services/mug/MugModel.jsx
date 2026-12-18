@@ -11,5 +11,3 @@ export function MugModel(props) {
     </group>
   )
 }
-
-useGLTF.preload('/mugModel.glb')

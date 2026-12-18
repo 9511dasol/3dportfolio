@@ -1,10 +1,7 @@
-import ComputerModelContainer from "./computer/ComputerModelContainer";
-import ConsoleModelContainer from "./console/ConsoleModelContainer";
 import Counter from "./Counter";
-import MugModelContainer from "./mug/MugModelContainer";
 import { motion, useInView } from "motion/react";
 import "./services.css";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 const textVariants = {
   initial: {
@@ -32,75 +29,93 @@ const listVariants = {
     opacity: 1,
     transition: {
       duration: 1,
-      staggerChildren: 0.5,
+      staggerChildren: 0.3,
     },
   },
 };
 
-const projects = [3, 3, 5, 7];
-
-const services = [
-  { year: "2026", count: projects[0], color: "#dd4c62" },
-  { year: "2025", count: projects[1], color: "#025656" },
-  { year: "2024", count: projects[2], color: "#6c5c0c" },
-  { year: "이전", count: projects[3], color: "#4a3d6e" },
+// 포트폴리오(PDF)에 실린 수치만 쓴다.
+const metrics = [
+  {
+    project: "MAIA",
+    color: "#dd4c62",
+    value: "309.9초 → 1.1초",
+    label: "90MB 엑셀 파싱",
+  },
+  {
+    project: "MAIA",
+    color: "#dd4c62",
+    count: 1182,
+    unit: "건",
+    label: "테스트 · 통과 시에만 배포",
+  },
+  {
+    project: "AIOT21",
+    color: "#025656",
+    count: 328,
+    unit: "파일",
+    label: "프론트엔드 · 약 3만 줄",
+  },
+  {
+    project: "HRProject",
+    color: "#4a3d6e",
+    count: 26,
+    unit: "개",
+    label: "화면 · 프론트엔드 코드 99% 작성",
+  },
 ];
 
 function Services() {
-  const [cur, setCur] = useState(0);
   const ref = useRef();
   // 고정 px 여백(-200px)은 상하뿐 아니라 좌우에도 적용돼, 폭·높이 400px 이하 화면에서는
   // 판정 영역이 0이 되어 애니메이션이 시작되지 않을 수 있다. 화면 비율 기준으로 판정한다.
   const isInView = useInView(ref, { amount: 0.3 });
   return (
     <div className="services" ref={ref}>
-      <div className="sSection left">
+      <div className="sSection">
         <motion.h1
           variants={textVariants}
+          initial="initial"
           animate={isInView ? "animate" : "initial"}
           className="sTitle"
         >
-          프로젝트 현황
+          숫자로 보는 작업
         </motion.h1>
-        <motion.div
+        <motion.ul
           variants={listVariants}
+          initial="initial"
           animate={isInView ? "animate" : "initial"}
           className="serviceList"
         >
-          {services.map((service, idx) => (
-            <motion.div
+          {metrics.map((metric) => (
+            <motion.li
               variants={listVariants}
-              className={`service${cur === idx ? " active" : ""}`}
-              key={idx}
-              onClick={() => setCur(idx)}
+              className="service"
+              key={metric.label}
             >
-              <div
-                className="serviceYear"
-                style={{ backgroundColor: service.color }}
+              <span
+                className="serviceBadge"
+                style={{ backgroundColor: metric.color }}
               >
-                <span>{service.year}</span>
-              </div>
+                {metric.project}
+              </span>
               <div className="serviceInfo">
-                <h2>{service.year}{service.year !== "이전" ? "년" : ""}</h2>
-                <h3>{service.count} Projects</h3>
+                <p className="serviceValue">
+                  {metric.count ? (
+                    <>
+                      <Counter to={metric.count} />
+                      {metric.unit}
+                    </>
+                  ) : (
+                    metric.value
+                  )}
+                </p>
+                <p className="serviceLabel">{metric.label}</p>
               </div>
-            </motion.div>
+            </motion.li>
           ))}
-        </motion.div>
-        <div className="counterList">
-          <Counter from={0} to={projects.reduce((a, b) => a + b, 0)} text={"Project"} />
-          <Counter from={0} to={projects.reduce((a, b) => a + b, 0) - 1} text={"Project Completed"} />
-        </div>
+        </motion.ul>
       </div>
-      {/* <div className="sSection right">
-        {cur === 0 ? (
-          <ComputerModelContainer />
-        ) : cur === 1 ? (
-          <MugModelContainer />
-        ) : (
-          <ConsoleModelContainer />
-        )}
-      </div> */}
     </div>
   );
 }

@@ -5,18 +5,6 @@ import Shape from "./Shape";
 import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import "boxicons/css/boxicons.min.css";
-const awarVariants = {
-  initial: {
-    x: -100,
-    opacity: 0,
-  },
-  animate: {
-    x: 0,
-    opacity: 1,
-    transition: { duration: 1, staggerChildren: 0.2 },
-  },
-};
-
 const followVariants = {
   initial: {
     y: -100,
@@ -42,56 +30,28 @@ function Hero() {
         >
           Hi! <br /> <span>{"I'm Dasol Han."}</span>
         </motion.h1>
-        {/* AWARDS */}
-        {/* <motion.div
-          variants={awarVariants}
-          initial="initial"
-          animate="animate"
-          className="awards"
+        {/* ROLE */}
+        <motion.p
+          initial={{ y: -40, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 1, delay: 0.2 }}
+          className="hRole"
         >
-          <motion.h2 variants={awarVariants}>Top Rated Designer</motion.h2>
-          <motion.p variants={awarVariants}>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-          </motion.p>
-          <motion.div className="awardList">
-            <motion.img variants={awarVariants} src="/award1.png" alt="" />
-            <motion.img variants={awarVariants} src="/award2.png" alt="" />
-            <motion.img variants={awarVariants} src="/award3.png" alt="" />
-          </motion.div>
-        </motion.div> */}
-        {/* SCROLL SVG */}
+          <strong>Frontend Developer</strong>
+          <span>React · Next.js · TypeScript</span>
+        </motion.p>
+        {/* PORTFOLIO PDF */}
         <motion.a
-          animate={{ y: [0, 5], opacity: [0, 1, 0] }}
-          transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-          href="./portfolio_HDS.pdf"
-          download="HDS_Resume.pdf"
-          className="scroll"
+          initial={{ y: 40, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 1, delay: 0.4 }}
+          href="/portfolio_HDS.pdf"
+          download="한다솔_프론트엔드_포트폴리오.pdf"
+          className="pdfLink"
+          aria-label="포트폴리오 PDF 내려받기"
         >
-          <svg
-            width="50px"
-            height="50px"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M5 9C5 5.13401 8.13401 2 12 2C15.866 2 19 5.13401 19 9V15C19 18.866 15.866 22 12 22C8.13401 22 5 18.866 5 15V9Z"
-              stroke="white"
-              strokeWidth="1"
-            />
-            <motion.path
-              animate={{ y: [0, 5] }}
-              transition={{
-                repeat: Infinity,
-                duration: 4,
-                ease: "easeInOut",
-              }}
-              d="M12 5V8"
-              stroke="white"
-              strokeWidth="1"
-              strokeLinecap="round"
-            />
-          </svg>
+          <i className="bx bx-download" aria-hidden="true"></i>
+          포트폴리오 PDF
         </motion.a>
       </div>
       <div className="hSection right">
@@ -104,29 +64,32 @@ function Hero() {
         >
           <motion.a
             variants={followVariants}
-            href="https://www.instagram.com/lu_daso/"
+            href="https://github.com/9511dasol"
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub (새 창)"
+            title="GitHub"
           >
-            <img src="/instagram.png" alt="" />
+            <i className="bx bxl-github" aria-hidden="true"></i>
           </motion.a>
           <motion.a
             variants={followVariants}
-            href="https://velog.io/@9511dasol/posts"
+            href="https://velog.io/@9511dasol"
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="기술 블로그 velog (새 창)"
+            title="Blog (velog)"
           >
             <img src="/blog.png" alt="" />
           </motion.a>
           <motion.a
-            target="_blank"
             variants={followVariants}
-            href="https://github.com/9511dasol"
-            style={{ color: "white" }}
+            href="mailto:9511dasole@gmail.com"
+            aria-label="이메일 보내기 9511dasole@gmail.com"
+            title="9511dasole@gmail.com"
           >
-            <i className="bx bxl-github bx-sm"></i>
+            <i className="bx bx-envelope" aria-hidden="true"></i>
           </motion.a>
-          {/* <motion.div variants={followVariants} className="followTextContainer">
-            <div className="followText">FOLLOW ME</div>
-          </motion.div> */}
         </motion.div>
         {/* BUBBLE */}
         <Speech />
@@ -137,9 +100,8 @@ function Hero() {
           transition={{ duration: 1 }}
         >
           <img src="/certificate.png" alt="" />
-          IP Engineer CERTIFICATED <br />
-          PROFESSIONAL <br />
-          UI DESIGNER
+          <strong>정보처리기사</strong>
+          <span>2025.09 취득</span>
         </motion.div>
         {/* CONTACT BUTTON */}
         <motion.a
@@ -189,12 +151,12 @@ function Hero() {
       <div className="bg">
         {/* 3D */}
         <Canvas>
-          <Suspense fallback="Loding...">
+          <Suspense fallback={null}>
             <Shape />
           </Suspense>
         </Canvas>
         <div className="hImg">
-          <img src="/my_pic.png" alt="" />
+          <img src="/my_pic.png" alt="한다솔 프로필 사진" />
         </div>
       </div>
     </div>

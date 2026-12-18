@@ -1,100 +1,148 @@
 [
   {
+    "id": "maia",
+    "tier": "main",
     "img": "./img/project/MAIA.png",
     "title": "MAIA",
-    "category": "AI · SaaS",
-    "desc": "모두의 창업 2기 선정 · 1인 기획·개발·배포. 매체 데이터를 올리면 리포트 집계부터 AI 분석 코멘트, 고객사 메일 발송까지 이어지는 마케팅 자동화 SaaS로, 엑셀 처리 시간을 309.9초에서 1.1초로 줄였습니다.",
+    "category": "마케팅 AI 자동화",
+    "period": "2026.05 – 운영 중",
+    "team": "1인",
+    "role": "기획 · 개발 · 배포",
+    "status": "운영 중",
+    "desc": "광고 성과 리포트 · AI 코멘트 · 메일 발송 · 키워드 순위 · 소재 정제를 자동화하는 멀티테넌트 웹 서비스입니다. 86MB 엑셀 리포트 파싱을 309.9초에서 1.1초로 줄였고, 분할 업로드로 Vercel 4.5MB 한도를 넘어 90MB 파일을 처리합니다. 테스트 1,182건을 통과한 커밋만 배포합니다.",
     "link": "https://sy-project-tau.vercel.app/",
-    "inProgress": true,
+    "linkType": "service",
     "stack": [
       { "name": "Next.js 16", "icon": "./img/Framework/NEXTJS.png" },
       { "name": "React 19", "icon": "./img/FE/REACT.png" },
       { "name": "TypeScript", "icon": "./img/FE/TS.png" },
-      { "name": "TailwindCSS v4", "icon": "./img/Framework/Tailwind.svg" },
-      { "name": "TanStack Query", "icon": "./img/Framework/TanStack.svg" },
+      { "name": "Tailwind CSS 4", "icon": "./img/Framework/Tailwind.svg" },
+      { "name": "TanStack Query 5", "icon": "./img/Framework/TanStack.svg" },
+      { "name": "Auth.js v5", "icon": null },
       { "name": "FastAPI", "icon": "./img/Framework/FastAPI.svg" },
       { "name": "PostgreSQL", "icon": null },
       { "name": "OpenAI", "icon": "./img/AI/OpenAI.svg" },
-      { "name": "Gemini", "icon": "./img/AI/Gemini.svg" }
+      { "name": "Claude", "icon": null },
+      { "name": "Gemini", "icon": "./img/AI/Gemini.svg" },
+      { "name": "Docker · GitHub Actions", "icon": null }
     ]
   },
   {
+    "id": "aiot21-stock",
+    "tier": "main",
     "img": "./img/project/AIOT21.png",
     "title": "AIOT21 Stock",
-    "category": "AI · Fintech",
-    "desc": "모두의 창업 2기 팀 선정 · 프론트엔드 단독 개발·보안·LangGraph 도입 담당. LangGraph 멀티 에이전트가 시세·뉴스·리포트를 근거로 종목별 BUY / WATCH / AVOID 판단을 실시간 스트리밍하는 주식 리서치 서비스입니다.",
-    "link": "https://www.aiot21.com/",
-    "inProgress": true,
+    "category": "AI 주식 리서치",
+    "period": "2026.04 – 2026.12",
+    "team": "팀 2명 · 중도 합류",
+    "role": "프론트엔드 재기획 · 리팩터링 · 보안 · AI 판단 그래프 공동 설계",
+    "desc": "LangGraph 멀티 에이전트가 시세 · 뉴스 · 리포트를 근거로 종목별 BUY / WATCH / AVOID 판단을 실시간 스트리밍하는 주식 리서치 서비스입니다. 프론트엔드 328파일 · 약 3만 줄을 전담해 재기획 · 리팩터링하고 테스트 193건으로 검증했습니다. 15노드 판단 그래프는 PM 겸 풀스택 개발자와 공동 설계했습니다.",
+    "link": "https://www.aiot21.com/stock",
+    "linkType": "service",
     "stack": [
       { "name": "Next.js 16", "icon": "./img/Framework/NEXTJS.png" },
       { "name": "React 19", "icon": "./img/FE/REACT.png" },
       { "name": "TypeScript", "icon": "./img/FE/TS.png" },
-      { "name": "TailwindCSS v4", "icon": "./img/Framework/Tailwind.svg" },
-      { "name": "TanStack Query", "icon": "./img/Framework/TanStack.svg" },
-      { "name": "Zustand", "icon": "./img/Framework/Zustand.svg" },
+      { "name": "Tailwind CSS 4", "icon": "./img/Framework/Tailwind.svg" },
+      { "name": "TanStack Query 5", "icon": "./img/Framework/TanStack.svg" },
+      { "name": "Zustand 5", "icon": "./img/Framework/Zustand.svg" },
+      { "name": "lightweight-charts 5", "icon": null },
+      { "name": "Auth.js v5", "icon": null },
       { "name": "FastAPI", "icon": "./img/Framework/FastAPI.svg" },
+      { "name": "pgvector", "icon": null },
       { "name": "LangGraph", "icon": "./img/AI/LangChain.svg" },
-      { "name": "Gemini", "icon": "./img/AI/Gemini.svg" }
+      { "name": "Gemini 2.5 Flash", "icon": "./img/AI/Gemini.svg" }
     ]
   },
   {
+    "id": "hrproject",
+    "tier": "main",
     "img": "./img/project/HRProject.png",
-    "title": "HR Project",
-    "category": "AI · SaaS",
-    "desc": "이력서 파싱, 지원자 관리, AI 면접 질문 생성, 일정·면접관 배정, 예약 링크 발송까지 실제 채용 프로세스 전반을 하나의 포털로 연결한 HR 플랫폼.",
+    "title": "HRProject",
+    "category": "AI 채용 관리",
+    "period": "2026.04 – 2026.06",
+    "team": "팀 5명(PM · FE 1 · BE 3)",
+    "role": "프론트엔드 전담",
+    "desc": "이력서 파싱 · AI 면접 질문 생성 · 면접 일정 조율을 한 플랫폼에서 처리하는 채용 관리 시스템입니다. 4개 역할의 화면 26개를 구현했고, 프론트엔드 코드 약 3.1만 줄 중 99%를 작성했습니다. 팀원이 구현한 LangGraph 질문 생성 API는 면접관 포털에 연동했습니다.",
     "link": "https://www.ai-hr.kr/",
+    "linkType": "service",
     "stack": [
       { "name": "Next.js 16", "icon": "./img/Framework/NEXTJS.png" },
       { "name": "React 19", "icon": "./img/FE/REACT.png" },
       { "name": "TypeScript", "icon": "./img/FE/TS.png" },
-      { "name": "TailwindCSS", "icon": "./img/Framework/Tailwind.svg" },
-      { "name": "TanStack Query", "icon": "./img/Framework/TanStack.svg" },
+      { "name": "Tailwind CSS 4", "icon": "./img/Framework/Tailwind.svg" },
+      { "name": "TanStack Query 5", "icon": "./img/Framework/TanStack.svg" },
+      { "name": "TanStack Table 8", "icon": "./img/Framework/TanStack.svg" },
+      { "name": "Zustand 5", "icon": "./img/Framework/Zustand.svg" },
+      { "name": "next-auth", "icon": null }
+    ],
+    "integratedLabel": "연동",
+    "integrated": [
       { "name": "FastAPI", "icon": "./img/Framework/FastAPI.svg" },
+      { "name": "PostgreSQL", "icon": null },
       { "name": "LangGraph", "icon": "./img/AI/LangChain.svg" },
-      { "name": "OpenAI", "icon": "./img/AI/OpenAI.svg" },
-      { "name": "Gemini", "icon": "./img/AI/Gemini.svg" }
+      { "name": "OpenAI", "icon": "./img/AI/OpenAI.svg" }
     ]
   },
   {
+    "id": "factorylens",
+    "tier": "main",
     "img": "./img/project/Factory_DASHBOARD.png",
-    "title": "Factory DASHBOARD",
-    "category": "Dashboard",
-    "desc": "공장 생산 데이터를 실시간 모니터링·시각화하는 대시보드. Recharts 기반 차트와 Zustand 전역 상태 관리로 복잡한 데이터를 직관적으로 표현.",
+    "title": "FactoryLens",
+    "category": "ESG 대시보드",
+    "period": "2026.03 – 2026.04",
+    "team": "팀 3명(PM · BE · FE)",
+    "role": "프론트엔드 담당",
+    "desc": "해외 협력 공장의 감사(Audit) 유효기간을 만료 임박 기준으로 자동 분류해 모니터링하고, ESG 데이터를 시각화해 공급망 리스크를 사전 관리하는 내부 대시보드입니다. 감사 현황 파이 차트 · 필터 카드, 공장별 · 연도별 전력 사용량 차트, 무한 스크롤과 복합 필터링을 구현했습니다.",
     "link": "https://github.com/9511dasol/Factory-DASHBOARD",
+    "linkType": "code",
     "stack": [
       { "name": "Next.js 16", "icon": "./img/Framework/NEXTJS.png" },
       { "name": "React 19", "icon": "./img/FE/REACT.png" },
       { "name": "TypeScript", "icon": "./img/FE/TS.png" },
-      { "name": "TailwindCSS v4", "icon": "./img/Framework/Tailwind.svg" },
-      { "name": "Zustand", "icon": "./img/Framework/Zustand.svg" },
-      { "name": "TanStack Query v5", "icon": "./img/Framework/TanStack.svg" }
+      { "name": "Tailwind CSS 4", "icon": "./img/Framework/Tailwind.svg" },
+      { "name": "Chart.js", "icon": null },
+      { "name": "Recharts", "icon": null },
+      { "name": "TanStack Query 5", "icon": "./img/Framework/TanStack.svg" },
+      { "name": "Zustand", "icon": "./img/Framework/Zustand.svg" }
     ]
   },
   {
-    "img": "./img/project/taja.png",
-    "title": "영어 타자 연습",
-    "category": "CLI Tool",
-    "desc": "Linux 터미널에서 동작하는 영어 타자 연습 프로그램. ncurses 라이브러리로 실시간 키 입력 처리, WPM 측정, 진행도 UI를 구현.",
-    "link": "https://github.com/9511dasol/Eng_Taja_Practice",
-    "stack": [
-      { "name": "C", "icon": "./img/BE/C.png" },
-      { "name": "ncurses", "icon": null }
-    ]
+    "id": "card-recommend",
+    "tier": "other",
+    "img": "./img/project/card.png",
+    "title": "카드 추천 서비스",
+    "period": "2023.03 – 2023.12",
+    "desc": "TensorFlow NLP 모델과 커뮤니티 트렌드 분석을 결합한 맞춤형 카드 추천 풀스택 웹.",
+    "stack": ["Python", "Flask", "React", "MongoDB"]
   },
   {
+    "id": "shop-clone",
+    "tier": "other",
+    "img": "./img/project/shop.png",
+    "title": "쇼핑몰 클론",
+    "period": "2024.04 – 2024.05",
+    "desc": "쿠팡 스타일 쇼핑몰. 관리자 페이지, 좋아요 · 찜, 사용자 인증, Oracle 데이터 관리.",
+    "stack": ["Java", "Spring", "JSP", "Oracle"]
+  },
+  {
+    "id": "instagram-dm-clone",
+    "tier": "other",
+    "img": "./img/project/DM.png",
+    "title": "인스타그램 DM 클론",
+    "period": "2024.06",
+    "desc": "WebSocket 실시간 메시징, Django+React 통합, 반응형 사이드 내비.",
+    "stack": ["React", "Django", "Socket.IO", "MySQL"]
+  },
+  {
+    "id": "3d-portfolio",
+    "tier": "other",
     "img": "./img/project/portfolio.png",
-    "title": "Portfolio",
-    "category": "Web App",
-    "desc": "현재 보고 계신 3D 인터랙티브 포트폴리오. React Three Fiber 기반 3D 씬, Framer Motion 애니메이션, 수평 스크롤 UI로 구성.",
-    "link": "https://github.com/9511dasol/portfolio",
-    "inProgress": true,
-    "stack": [
-      { "name": "Next.js", "icon": "./img/Framework/NEXTJS.png" },
-      { "name": "React", "icon": "./img/FE/REACT.png" },
-      { "name": "TypeScript", "icon": "./img/FE/TS.png" },
-      { "name": "JavaScript", "icon": "./img/FE/JS.png" },
-      { "name": "HTML", "icon": "./img/FE/HTML5.png" },
-      { "name": "CSS", "icon": "./img/FE/CSS.png" }
-    ]
+    "title": "3D 포트폴리오",
+    "period": "2024.12",
+    "desc": "Three.js 기반 3D 인터랙션 포트폴리오, Vite 모던 빌드 환경.",
+    "stack": ["Three.js", "React", "Vite"],
+    "link": "https://github.com/9511dasol/3dportfolio",
+    "linkType": "code"
   }
 ]

@@ -18,6 +18,55 @@
     width: max-content;
   }
 
+  /* 구간 첫 화면(제목). 가로 트랙의 맨 앞 칸이라 스크롤하면 왼쪽으로 밀려 나간다. */
+  .empty {
+    flex-shrink: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .pIntroTitle {
+    font-size: 88px;
+    line-height: 1.1;
+  }
+
+  .pIntroHint {
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.6);
+    word-break: keep-all;
+  }
+
+  .pSnapStart {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    scroll-snap-align: start;
+    pointer-events: none;
+  }
+
+  @media (max-width: 1279px) {
+    .pIntroTitle {
+      font-size: 48px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .pIntroTitle {
+      font-size: clamp(30px, 10vw, 48px);
+    }
+
+    .pIntroHint {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  }
+
   .pItem {
     height: 100vh;
     height: 100svh;
@@ -67,7 +116,10 @@
     width: 80px;
     height: 80px;
     left: 0;
-    bottom: 80%;
+    /* 화면 위에서 24px 아래에 고정한다. 높이 비율(80%)로 두면 낮은 창(1280x720, 1024x768)에서
+       '그 외 프로젝트' 화면의 번호·제목과 겹친다. */
+    bottom: calc(100vh - 104px);
+    bottom: calc(100svh - 104px);
   }
   
   .pImg {
@@ -205,12 +257,39 @@
     50%       { opacity: 0.4; transform: scale(0.6); }
   }
 
-  .pText h1 {
+  .pTitle {
     font-size: 56px;
     line-height: 1.1;
   }
 
+  /* 기간 · 팀 · 역할 한 줄 */
+  .pInfo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    margin-top: -8px;
+    /* 구분선은 각 항목 왼쪽에 두고, 줄 맨 앞에 오는 구분선은 잘라 낸다 */
+    margin-left: -21px;
+    clip-path: inset(0 0 0 21px);
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.6);
+    word-break: keep-all;
+  }
+
+  .pInfo span {
+    margin-left: 10px;
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .pInfo span:first-child {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+  }
+
   .pText p {
+    word-break: keep-all;
     font-weight: 300;
     line-height: 1.6;
     color: rgba(255, 255, 255, 0.75);
@@ -251,6 +330,123 @@
     flex-shrink: 0;
   }
 
+  /* 본인이 직접 다루지 않고 연동만 한 기술: 라벨을 붙이고 점선·흐린 칩으로 구분 */
+  .pStackSub {
+    align-items: center;
+    margin-top: -10px;
+  }
+
+  .pStackLabel {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.3px;
+    margin-right: 2px;
+  }
+
+  .pStackSub .pStackItem {
+    background: transparent;
+    border-style: dashed;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* 그 외 프로젝트 화면 */
+  .pOthersInner {
+    width: min(86%, 1180px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .pOtherGrid {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .pOtherCard {
+    display: flex;
+    gap: 18px;
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    min-width: 0;
+  }
+
+  .pOtherThumb {
+    width: 38%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .pOtherBody {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .pOtherHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+  }
+
+  .pOtherHead h4 {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .pOtherPeriod {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    white-space: nowrap;
+  }
+
+  .pOtherBody p {
+    word-break: keep-all;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .pOtherFoot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-top: auto;
+  }
+
+  .pOtherStack {
+    font-size: 12px;
+    font-weight: 500;
+    color: #dd4c62;
+    letter-spacing: 0.2px;
+  }
+
+  .pOtherFoot a {
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+
   .pLink {
     display: inline-flex;
     align-items: center;
@@ -289,7 +485,7 @@
   }
   
   @media (max-width: 1280px) {
-    .pText h1 {
+    .pTitle {
       font-size: 48px;
     }
   }
@@ -314,7 +510,7 @@
       flex-shrink: 0;
     }
 
-    .pText h1 {
+    .pTitle {
       font-size: 40px;
     }
 
@@ -343,7 +539,7 @@
       gap: 12px;
     }
 
-    .pText h1 {
+    .pTitle {
       font-size: 28px;
     }
 
@@ -362,18 +558,137 @@
       height: 50px;
     }
   }
-  /* 낮은 세로 화면(320x568, 360x640 등): 이미지를 더 줄이고 설명을 4줄로 제한 */
+  /* 폰 세로: 진행 원을 오른쪽 위 구석으로 올려 마지막 줄의 스택 칩·카드와 겹치지 않게 한다 */
+  @media (max-width: 599px) and (orientation: portrait) {
+    .pProgress {
+      width: 36px;
+      height: 36px;
+      bottom: calc(100vh - 48px);
+      bottom: calc(100svh - 48px);
+    }
+  }
+
+  /* 높이 800px 미만인 폰은 위쪽 여백이 없어 원이 캡처 이미지 모서리와 겹치므로 숨긴다 */
+  @media (max-width: 599px) and (max-height: 799px) and (orientation: portrait) {
+    .pProgress {
+      display: none;
+    }
+  }
+
+  /* 폰 세로: '그 외 프로젝트'는 한 줄에 하나씩, 썸네일은 작게 */
+  @media (max-width: 768px) and (orientation: portrait) {
+    .pText p {
+      font-size: 15px;
+    }
+
+    .pInfo {
+      margin-top: -4px;
+      font-size: 12px;
+    }
+
+    .pStackSub {
+      margin-top: -4px;
+    }
+
+    .pOthersInner {
+      width: 90%;
+      gap: 12px;
+    }
+
+    .pOtherGrid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .pOtherCard {
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+    }
+
+    .pOtherThumb {
+      width: 84px;
+      border-radius: 8px;
+    }
+
+    .pOtherBody {
+      gap: 5px;
+    }
+
+    .pOtherHead h4 {
+      font-size: 16px;
+    }
+
+    .pOtherBody p {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .pOtherStack,
+    .pOtherFoot a {
+      font-size: 11px;
+    }
+  }
+
+  /* 낮은 세로 화면(320x568, 360x640 등): 이미지를 더 줄이고 설명을 3줄로 제한 */
   @media (max-width: 768px) and (max-height: 700px) and (orientation: portrait) {
     .pImg {
-      width: min(90%, calc(32vh * 1.6));
-      width: min(90%, calc(32svh * 1.6));
+      width: min(90%, calc(28vh * 1.6));
+      width: min(90%, calc(28svh * 1.6));
+    }
+
+    .pOtherThumb {
+      display: none;
+    }
+
+    .pOtherCard {
+      padding: 9px 12px;
+    }
+
+    .pOtherGrid {
+      gap: 7px;
+    }
+
+    .pItem {
+      gap: 12px;
+    }
+
+    .pText {
+      gap: 8px;
+    }
+
+    .pTitle {
+      font-size: 24px;
+    }
+
+    .pInfo {
+      margin-top: 0;
+      font-size: 11px;
+    }
+
+    .pStack {
+      gap: 5px;
+    }
+
+    .pStackSub {
+      margin-top: 0;
+    }
+
+    .pStackItem {
+      padding: 3px 8px;
+    }
+
+    .pLink {
+      padding: 8px 18px;
+      font-size: 13px;
     }
 
     .pText p {
       font-size: 14px;
       line-height: 1.5;
       display: -webkit-box;
-      -webkit-line-clamp: 4;
+      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -401,7 +716,7 @@
       gap: 8px;
     }
 
-    .pText h1 {
+    .pTitle {
       font-size: 24px;
     }
 
@@ -422,6 +737,46 @@
     .pLink {
       padding: 8px 18px;
       font-size: 13px;
+    }
+
+    .pInfo {
+      margin-top: 0;
+      font-size: 11px;
+    }
+
+    .pStackSub {
+      margin-top: 0;
+    }
+
+    .pOthersInner {
+      width: 100%;
+      gap: 8px;
+    }
+
+    .pOtherGrid {
+      gap: 8px;
+      margin-top: 0;
+    }
+
+    .pOtherCard {
+      padding: 8px 12px;
+    }
+
+    .pOtherThumb {
+      display: none;
+    }
+
+    .pOtherBody {
+      gap: 3px;
+    }
+
+    .pOtherHead h4 {
+      font-size: 15px;
+    }
+
+    .pOtherBody p {
+      font-size: 12px;
+      line-height: 1.4;
     }
 
     .pProgress {

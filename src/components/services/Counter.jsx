@@ -1,31 +1,27 @@
 import { useInView, animate } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
-function Counter({ from, to, text }) {
+// 화면에 처음 들어올 때 한 번만 from → to로 올라가는 숫자
+function Counter({ from = 0, to, duration = 2 }) {
   const [count, setCount] = useState(from);
   const ref = useRef();
-  const isInview = useInView(ref);
+  const isInView = useInView(ref, { once: true });
 
   useEffect(() => {
+    if (!isInView) return;
     const animation = animate(from, to, {
-      duration: 4,
+      duration,
       ease: "easeOut",
-      onUpdate: (prev) => {
-        setCount(Math.floor(prev));
-      },
+      onUpdate: (value) => setCount(Math.round(value)),
     });
 
     return () => animation.cancel();
-  }, [isInview, from, to]);
+  }, [isInView, from, to, duration]);
 
-
-
-  
   return (
-    <div className="counter" ref={ref}>
-      <h1>{count}+</h1>
-      <p>{text}</p>
-    </div>
+    <span ref={ref} aria-label={to.toLocaleString("ko-KR")}>
+      {count.toLocaleString("ko-KR")}
+    </span>
   );
 }
 

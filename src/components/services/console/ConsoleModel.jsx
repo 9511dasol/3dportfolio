@@ -12,5 +12,3 @@ export function ConsoleModel(props) {
     </group>
   )
 }
-
-useGLTF.preload('/consoleModel.glb')

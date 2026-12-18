@@ -21,5 +21,3 @@ export function ComputerModel(props) {
     </group>
   );
 }
-
-useGLTF.preload("/computerModel.glb");
