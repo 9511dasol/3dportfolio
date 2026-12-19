@@ -38,7 +38,7 @@ function Hero() {
           className="hRole"
         >
           <strong>Frontend Developer</strong>
-          <span>React · Next.js · TypeScript</span>
+          <span>React · Next.js · FastAPI</span>
         </motion.p>
         {/* PORTFOLIO PDF */}
         <motion.a

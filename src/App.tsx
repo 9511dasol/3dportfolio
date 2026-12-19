@@ -22,7 +22,7 @@ const fallbackStyle: CSSProperties = {
 const HeroFallback = () => (
   <div style={fallbackStyle}>
     <h1>한다솔</h1>
-    <p>Frontend Developer · React · Next.js · TypeScript</p>
+    <p>Frontend Developer · React · Next.js · FastAPI</p>
     <p>
       <a href="#services">작업 보기</a> · <a href="#contact">Contact Me</a>
     </p>
