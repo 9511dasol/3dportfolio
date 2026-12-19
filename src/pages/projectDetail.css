@@ -52,18 +52,6 @@
   outline: none;
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .csSkip {
   position: absolute;
   top: 8px;
@@ -824,4 +812,18 @@
   .csMetrics {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* '직접 해 보기' 데모 구간 */
+.csDemoIntro {
+  max-width: var(--cs-prose);
+  margin-bottom: 20px;
+  color: var(--cs-muted);
+}
+
+.csDemoFallback {
+  max-width: 760px;
+  height: 470px;
+  border-radius: 14px;
+  background: var(--cs-card);
 }

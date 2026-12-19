@@ -2,6 +2,7 @@ import { lazy, Suspense, useLayoutEffect } from "react";
 import { Route, Routes, useNavigationType } from "react-router-dom";
 import App from "../App.jsx";
 import ErrorBoundary from "../components/ErrorBoundary.jsx";
+import SiteCommand from "../components/command/SiteCommand";
 import { HOME_TITLE } from "../lib/pageMeta";
 import { loadNotFound, loadProjectDetail } from "./lazyPages";
 
@@ -81,15 +82,21 @@ const LoadError = () => (
 );
 
 const AppRoutes = () => (
-  <ErrorBoundary fallback={<LoadError />}>
-    <Suspense fallback={<PageFallback />}>
-      <Routes>
-        <Route path="/" element={<HomeRoute />} />
-        <Route path="/projects/:id" element={<ProjectDetail />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </Suspense>
-  </ErrorBoundary>
+  <>
+    <ErrorBoundary fallback={<LoadError />}>
+      <Suspense fallback={<PageFallback />}>
+        <Routes>
+          <Route path="/" element={<HomeRoute />} />
+          <Route path="/projects/:id" element={<ProjectDetail />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </ErrorBoundary>
+    {/* 사이트 전체 ⌘K 검색 — 페이지가 바뀌어도 그대로 남는다. 고장 나도 페이지는 살린다 */}
+    <ErrorBoundary fallback={null}>
+      <SiteCommand />
+    </ErrorBoundary>
+  </>
 );
 
 export default AppRoutes;

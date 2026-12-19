@@ -1,0 +1,337 @@
+/* 종목 검색 팔레트 데모 — 상세 페이지(.cs) 안에서 쓴다. 색은 projectDetail.css의 --cs-* 변수를 따른다 */
+
+.spd {
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+}
+
+.spdWindow {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: #160b26;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.spdBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--cs-line);
+}
+
+.spdSearchIcon {
+  flex: none;
+  color: var(--cs-muted);
+}
+
+.spdInput {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.spdInput::placeholder {
+  color: var(--cs-faint);
+}
+
+.spdInput:focus {
+  outline: none;
+}
+
+/* contact.css의 전역 input 스타일(테두리 · 배경 · 안쪽 여백)이 한 번 받아지면 사이트 전체에 남는다 — 여기서 되돌린다 */
+.spd .spdInput,
+.spd .spdInput:focus {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* 입력창 자체 테두리 대신 창 전체에 초점 표시 */
+.spdWindow:has(.spdInput:focus-visible) {
+  border-color: var(--cs-accent-text);
+  box-shadow: 0 0 0 1px var(--cs-accent-text), 0 18px 48px rgba(0, 0, 0, 0.35);
+}
+
+.spdClear {
+  flex: none;
+  border: 1px solid var(--cs-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cs-muted);
+  font: inherit;
+  font-size: 13px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.spdClear:hover {
+  color: #fff;
+}
+
+.spdModes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--cs-line);
+  font-size: 13px;
+}
+
+.spdModesLabel {
+  color: var(--cs-faint);
+}
+
+.spdChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+.spdChip {
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: var(--cs-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.spdChipOn {
+  border-color: transparent;
+  background: var(--cs-accent-btn);
+  color: #fff;
+}
+
+.spdPrefix {
+  margin-left: auto;
+  color: var(--cs-muted);
+}
+
+.spd kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 5px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  color: #fff;
+}
+
+/* 결과 목록 + (결과가 없을 때) 안내 문구. 목록 높이를 고정해 입력할 때 화면이 출렁이지 않게 */
+.spdBody {
+  position: relative;
+  height: 300px;
+}
+
+.spdList {
+  position: relative; /* 옵션의 offsetTop 기준 */
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 0;
+}
+
+.spdGroupHead {
+  padding: 8px 16px 4px;
+  color: var(--cs-faint);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.spdOption {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.spdOptionActive {
+  background: rgba(242, 122, 142, 0.16);
+  box-shadow: inset 2px 0 0 var(--cs-accent-text);
+}
+
+.spdName {
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spdCode {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  color: var(--cs-muted);
+}
+
+.spdEn {
+  font-size: 13px;
+  color: var(--cs-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spdMeta {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.spdMarket,
+.spdGrade {
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--cs-line);
+  color: var(--cs-muted);
+}
+
+.spdMarket-NASDAQ {
+  color: #9cc8ff;
+}
+
+.spdMark {
+  background: transparent;
+  color: var(--cs-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* listbox 밖(형제)에 두되, 목록 자리 위에 겹쳐 보여 준다 */
+.spdEmpty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  padding: 24px 16px;
+  color: var(--cs-muted);
+  text-align: center;
+}
+
+.spdFoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--cs-line);
+  font-size: 13px;
+  color: var(--cs-muted);
+}
+
+.spdKeys kbd {
+  margin-right: 2px;
+}
+
+.spdStat {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.spdExamples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.spdExamplesLabel {
+  color: var(--cs-faint);
+  font-size: 13px;
+}
+
+.spdExampleList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.spdExample {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: var(--cs-card);
+  color: var(--cs-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.spdExample:hover {
+  border-color: var(--cs-accent-text);
+}
+
+.spdExample code {
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 600;
+}
+
+.spdExample span {
+  color: var(--cs-muted);
+}
+
+.spdPicked {
+  color: var(--cs-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .spdOption {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 10px;
+  }
+
+  .spdMeta {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .spdCode {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  /* 좁은 화면에서는 영문 이름을 숨기되, 영문 이름으로 일치한 경우에는 보여 준다 */
+  .spdEn {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .spdEn:not(.spdEnHit) {
+    display: none;
+  }
+
+  .spdInput {
+    font-size: 16px; /* iOS가 입력창에 초점을 줄 때 확대하지 않도록 */
+  }
+}

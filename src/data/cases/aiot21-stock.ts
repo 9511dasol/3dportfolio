@@ -166,6 +166,7 @@ const aiot21Stock: CaseStudy = {
       href: "https://www.aiot21.com/stock",
     },
   ],
+  demo: "stock-palette",
   stack: {
     main: [
       "Next.js 16",

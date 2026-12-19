@@ -1,0 +1,79 @@
+/* 사이트 ⌘K 팔레트를 여는 버튼과 안내 알림 — 처음부터 받는다(창 스타일은 sitePalette.css) */
+
+.scTrigger {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(22, 11, 38, 0.82);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.9);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.scTrigger:hover {
+  border-color: #f27a8e;
+}
+
+.scTrigger:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.scTrigger kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 5px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  color: #fff;
+}
+
+.scToast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 60;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #fff;
+  color: #1b0f2e;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 640px) {
+  .scTrigger {
+    right: 12px;
+    bottom: 12px;
+    padding: 8px 10px;
+  }
+}
+
+/* 키보드가 없는 터치 기기에서는 단축키 표시를 숨긴다 */
+@media (pointer: coarse) {
+  .scKbd {
+    display: none;
+  }
+}
+
+/* 팔레트로 이동한 구간의 제목 — 초점만 받고 테두리는 그리지 않는다 */
+.cmdFocusTarget:focus {
+  outline: none;
+}

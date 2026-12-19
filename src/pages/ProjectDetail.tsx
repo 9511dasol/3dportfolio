@@ -1,9 +1,10 @@
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { lazy, Suspense, useLayoutEffect, useRef, type ComponentType, type LazyExoticComponent, type ReactNode } from "react";
 import { Link, useNavigationType, useParams } from "react-router-dom";
 import RichText from "../components/RichText";
 import { getAdjacentCases, getCase, type CaseStudy } from "../data/cases";
 import { casePath } from "../data/cases/ids";
-import type { CaseStar } from "../data/cases/types";
+import type { CaseDemoId, CaseStar } from "../data/cases/types";
+import ErrorBoundary from "../components/ErrorBoundary.jsx";
 import { SITE_NAME, useDocumentTitle } from "../lib/pageMeta";
 import NotFound from "./NotFound";
 import "./projectDetail.css";
@@ -20,6 +21,18 @@ const STAR_BLOCKS: { key: keyof CaseStar; letter: string; label: string }[] = [
   { key: "action", letter: "A", label: "해결" },
   { key: "result", letter: "R", label: "성과" },
 ];
+
+// 데모는 해당 프로젝트 페이지에서만 따로 받는다.
+const DEMOS: Record<CaseDemoId, { title: string; intro: string; Component: LazyExoticComponent<ComponentType> }> = {
+  "stock-palette": {
+    title: "⌘K 검색 팔레트 직접 해 보기",
+    intro:
+      "AIOT21 Stock의 종목 검색 규칙(초성 검색 · 접두어 범위 지정 · 등급 안 시가총액순 · 한글 조합 중 Enter 무시)을 브라우저 안에서 그대로 돌려 봅니다. 서버 없이 예시 종목으로 동작합니다.",
+    Component: lazy(() => import("../components/demo/StockPaletteDemo")),
+  },
+};
+
+const DemoFallback = () => <div className="csDemoFallback" aria-busy="true" />;
 
 const PORTFOLIO_LIST = { pathname: "/", hash: "#portfolio" };
 
@@ -97,6 +110,7 @@ const CaseView = ({ data }: { data: CaseStudy }) => {
   const figures = data.figures ?? [];
   const integrated = data.stack.integrated ?? [];
   const hasStack = data.stack.main.length > 0 || integrated.length > 0;
+  const demo = data.demo ? DEMOS[data.demo] : undefined;
 
   return (
     <div className="cs">
@@ -276,6 +290,17 @@ const CaseView = ({ data }: { data: CaseStudy }) => {
                 </article>
               ))}
             </div>
+          </Section>
+        )}
+
+        {demo && (
+          <Section id="cs-demo" eyebrow="Live Demo" title={demo.title}>
+            <p className="csDemoIntro">{demo.intro}</p>
+            <ErrorBoundary fallback={<p className="csDemoIntro">데모를 불러오지 못했습니다.</p>}>
+              <Suspense fallback={<DemoFallback />}>
+                <demo.Component />
+              </Suspense>
+            </ErrorBoundary>
           </Section>
         )}
 

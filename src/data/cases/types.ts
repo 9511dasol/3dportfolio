@@ -33,8 +33,13 @@ export interface CaseStudy {
   /** 기술 심화 구간 */
   deepDives: CaseDeepDive[];
   figures?: CaseFigure[];
+  /** 있으면 '직접 해 보기' 구간에 브라우저에서 바로 써 보는 데모를 넣는다(기술 심화 다음) */
+  demo?: CaseDemoId;
   stack: CaseStack;
 }
+
+/** 상세 페이지에 넣을 수 있는 데모. 화면은 ProjectDetail.tsx의 DEMOS에 등록한다 */
+export type CaseDemoId = "stock-palette";
 
 export interface CaseLink {
   /** 버튼 글자. 예: "서비스 보기", "코드 보기" */
