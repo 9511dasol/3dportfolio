@@ -13,6 +13,34 @@
     z-index: -1;
 }
 
+/* WebGL을 못 쓸 때의 정적인 도형. 3D 구(카메라 기준 화면 높이의 약 63%)와 같은 자리 · 크기 · 색 */
+.hBlob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 63%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 58% 42% 55% 45% / 47% 56% 44% 53%;
+    background: radial-gradient(circle at 40% 35%, #e3a6b3, #db8b9b 55%, #c97c8d);
+    animation: hBlobMorph 12s ease-in-out infinite alternate;
+}
+
+@keyframes hBlobMorph {
+    50% {
+        border-radius: 45% 55% 42% 58% / 56% 44% 56% 44%;
+    }
+    100% {
+        border-radius: 52% 48% 60% 40% / 42% 58% 46% 54%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hBlob {
+        animation: none;
+    }
+}
+
 .hImg {
     position: absolute;
     bottom: 0;

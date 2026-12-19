@@ -2,8 +2,9 @@ import "./hero.css";
 import { motion, type Variants } from "motion/react";
 import Speech from "./Speech";
 import Shape from "./Shape";
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { Canvas } from "@react-three/fiber";
+import ErrorBoundary from "../ErrorBoundary";
 import "boxicons/css/boxicons.min.css";
 const followVariants: Variants = {
   initial: {
@@ -17,7 +18,28 @@ const followVariants: Variants = {
   },
 };
 
+// 브라우저가 WebGL을 쓸 수 있는지 미리 확인한다. GPU 오류가 반복되면 브라우저가 이 사이트의 WebGL을
+// 막는데(context loss 뒤 차단), 그때 3D를 그리려 하면 오류가 나 첫 화면 전체가 대체 화면으로 바뀌었다.
+function canUseWebGL(): boolean {
+  try {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
+    if (!gl) return false;
+    // 확인용 컨텍스트는 바로 돌려준다(브라우저마다 동시에 쓸 수 있는 개수가 정해져 있다)
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// 3D 도형을 그릴 수 없을 때 같은 자리에 두는 정적인 분홍 도형
+const StaticBlob = () => <div className="hBlob" aria-hidden="true" />;
+
 function Hero() {
+  // 처음부터 WebGL을 못 쓰거나, 쓰는 도중 컨텍스트를 잃으면 3D 대신 정적인 도형을 보여 준다
+  const [webgl, setWebgl] = useState(canUseWebGL);
+
   return (
     <div className="hero">
       <div className="hSection left">
@@ -149,12 +171,26 @@ function Hero() {
         </motion.a>
       </div>
       <div className="bg">
-        {/* 3D */}
-        <Canvas>
-          <Suspense fallback={null}>
-            <Shape />
-          </Suspense>
-        </Canvas>
+        {/* 3D — 실패해도 사진 · 제목 등 나머지 첫 화면은 그대로 보이게 도형만 대체한다 */}
+        {webgl ? (
+          <ErrorBoundary fallback={<StaticBlob />}>
+            <Canvas
+              onCreated={({ gl }) => {
+                gl.domElement.addEventListener(
+                  "webglcontextlost",
+                  () => setWebgl(false),
+                  { once: true }
+                );
+              }}
+            >
+              <Suspense fallback={null}>
+                <Shape />
+              </Suspense>
+            </Canvas>
+          </ErrorBoundary>
+        ) : (
+          <StaticBlob />
+        )}
         <div className="hImg">
           <img src="/my_pic.png" alt="한다솔 프로필 사진" />
         </div>
