@@ -423,7 +423,7 @@ const CaseView = ({ data }: { data: CaseStudy }) => {
       </main>
 
       <footer className="csFooter">
-        <Link to="/">한다솔 · 프론트엔드 개발자 포트폴리오</Link>
+        <Link to="/">한다솔 · 프론트엔드 · 백엔드 개발자 포트폴리오</Link>
       </footer>
     </div>
   );
