@@ -19,7 +19,8 @@
     right: 30px;
     left: 0;
     margin: auto;
-    height: 80%;
+    /* 80%면 얼굴이 제목보다 훨씬 커지고 증명사진의 잘린 어깨 모서리가 크게 드러난다 */
+    height: 72%;
     width: max-content;
     /* 좁고 긴 화면(320x900 등)에서 사진 폭이 화면보다 넓어져 가로 스크롤이 생긴다 —
        화면 폭을 넘지 않게 하고 넘치는 좌우는 object-fit: cover로 잘라낸다 */
@@ -293,7 +294,8 @@
 
 @media (max-width: 1280px) {
     .bg {
-        height: 60%;
+        /* 1281px 이상(사진 72%)과 크기가 튀지 않게 맞춘다 */
+        height: 70%;
         top: auto;
         bottom: 0;
     }
@@ -313,7 +315,7 @@
 
 @media (max-width: 1024px) {
     .bg {
-        height: 50%;
+        height: 62%;
     }
 
     .hTitle {
@@ -485,7 +487,7 @@
    크게 비어 보인다 — 사진 영역을 키워 첫 화면을 채운다 (가로 폰·세로 폰은 600px 미만이라 제외) */
 @media (orientation: portrait) and (min-width: 600px) and (max-width: 1280px) {
     .bg {
-        height: 70%;
+        height: 62%; /* 70%는 얼굴이 화면 폭 절반을 넘어 과했다 */
     }
 
     /* 사진이 커지면서 자격증 글자가 분홍 도형 위에 올라온다 — 제목과 같은 그림자로 읽히게 한다 */
