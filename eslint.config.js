@@ -3,6 +3,25 @@ import globals from "globals";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
+import tseslint from "typescript-eslint";
+
+const reactPlugins = {
+  react,
+  "react-hooks": reactHooks,
+  "react-refresh": reactRefresh,
+};
+
+const reactRules = {
+  ...react.configs.recommended.rules,
+  ...react.configs["jsx-runtime"].rules,
+  ...reactHooks.configs.recommended.rules,
+  "react/prop-types": "off",
+  "react/jsx-no-target-blank": "off",
+  "react-refresh/only-export-components": [
+    "warn",
+    { allowConstantExport: true },
+  ],
+};
 
 export default [
   { ignores: ["dist"] },
@@ -18,23 +37,29 @@ export default [
       },
     },
     settings: { react: { version: "18.3" } },
-    plugins: {
-      react,
-      "react-hooks": reactHooks,
-      "react-refresh": reactRefresh,
-    },
+    plugins: reactPlugins,
     rules: {
       ...js.configs.recommended.rules,
-      ...react.configs.recommended.rules,
-      ...react.configs["jsx-runtime"].rules,
-      ...reactHooks.configs.recommended.rules,
+      ...reactRules,
       "no-unused-vars": "warn",
-      "react/prop-types": "off",
-      "react/jsx-no-target-blank": "off",
-      "react-refresh/only-export-components": [
-        "warn",
-        { allowConstantExport: true },
-      ],
+    },
+  },
+  // TypeScript(새 코드): 타입 정보 없이 도는 typescript-eslint 권장 규칙만 쓴다(빠르고 설정이 단순).
+  ...tseslint.configs.recommended.map((config) => ({
+    ...config,
+    files: ["**/*.{ts,tsx}"],
+  })),
+  {
+    files: ["**/*.{ts,tsx}"],
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.browser,
+    },
+    settings: { react: { version: "18.3" } },
+    plugins: reactPlugins,
+    rules: {
+      ...reactRules,
+      "@typescript-eslint/no-unused-vars": "warn",
     },
   },
 ];

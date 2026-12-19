@@ -4,9 +4,16 @@
     box-sizing: border-box;
 }
 
-html {
+/* 세로 스냅은 홈에서만 — routes/AppRoutes.tsx의 HomeRoute가 <html>에 homeSnap을 붙였다 뗀다.
+   상세 페이지(/projects/<id>)는 보통 문서처럼 스크롤한다. */
+html.homeSnap {
     scroll-snap-type: y mandatory;
-    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 body {

@@ -1,0 +1,827 @@
+/* 프로젝트 상세(케이스 스터디) — 홈과 같은 어두운 보라 · 분홍 포인트를 쓰되, 읽기 좋은 문서형으로 차분하게 */
+
+.cs {
+  --cs-accent: #dd4c62;
+  /* 작은 분홍 글자용(배경 대비 4.5:1 이상)과 흰 글자를 얹는 버튼 배경용 */
+  --cs-accent-text: #f27a8e;
+  --cs-accent-btn: #c93d53;
+  --cs-accent-btn-hover: #b8344a;
+  --cs-text: rgba(255, 255, 255, 0.86);
+  --cs-muted: rgba(255, 255, 255, 0.62);
+  --cs-faint: rgba(255, 255, 255, 0.56); /* 가장 밝은 배경 · 카드 위에서도 4.5:1 이상 */
+  --cs-line: rgba(255, 255, 255, 0.1);
+  --cs-card: rgba(255, 255, 255, 0.045);
+  --cs-width: 1040px;
+  --cs-prose: 70ch;
+  --cs-pad: clamp(16px, 5vw, 40px);
+
+  min-height: 100vh;
+  color: var(--cs-text);
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* index.css의 전역 section 규칙(한 화면 높이 · 스냅)을 상세 페이지에서는 풀어 준다 */
+.cs section {
+  height: auto;
+  scroll-snap-align: none;
+}
+
+.cs strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Shift+Tab으로 위로 갈 때 초점이 상단 고정 바(.csTop) 아래에 가려지지 않게 */
+.csMain a,
+.csMain button {
+  scroll-margin-top: 80px;
+  scroll-margin-bottom: 24px;
+}
+
+.cs a:focus-visible,
+.cs button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.cs .csTitle:focus,
+.csMain:focus {
+  outline: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.csSkip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #fff;
+  color: #12071f !important;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.csSkip:focus {
+  transform: none;
+}
+
+/* ── 상단 바 ── */
+.csTop {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(18, 7, 31, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cs-line);
+}
+
+.csTopInner {
+  max-width: var(--cs-width);
+  margin: 0 auto;
+  padding: 12px var(--cs-pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.csBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cs-text);
+}
+
+.csBack span {
+  transition: transform 0.2s ease;
+}
+
+.csHome {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .csBack:hover {
+    color: #fff;
+  }
+
+  .csBack:hover span {
+    transform: translateX(-4px);
+  }
+}
+
+/* ── 본문 공통 ── */
+.csMain {
+  max-width: var(--cs-width);
+  margin: 0 auto;
+  padding: 0 var(--cs-pad);
+}
+
+.csSection {
+  padding: 56px 0 0;
+}
+
+.csSectionHead {
+  margin-bottom: 22px;
+}
+
+.csEyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--cs-accent-text);
+  margin-bottom: 6px;
+}
+
+.csH2 {
+  font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.3;
+  color: #fff;
+}
+
+.csH3 {
+  font-size: 17px;
+  line-height: 1.4;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.csProse {
+  max-width: var(--cs-prose);
+}
+
+.csProse p + p {
+  margin-top: 12px;
+}
+
+/* ── 머리말 ── */
+.csHero {
+  padding: clamp(40px, 8vw, 80px) 0 8px;
+}
+
+.csHeroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.csCategory {
+  display: inline-flex;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.5px;
+}
+
+.csBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: rgba(221, 76, 98, 0.12);
+  border: 1px solid rgba(221, 76, 98, 0.4);
+  font-size: 12px;
+  font-weight: 600;
+  color: #ff9aab; /* 분홍 배경 칩 위에서도 4.5:1 이상 */
+}
+
+.csBadgeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--cs-accent);
+  flex-shrink: 0;
+}
+
+.csTitle {
+  font-size: clamp(40px, 9vw, 72px);
+  line-height: 1.05;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.csSummary {
+  margin-top: 18px;
+  max-width: 60ch;
+  font-size: clamp(17px, 2.2vw, 20px);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--cs-text);
+}
+
+.csInfo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-top: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--cs-line);
+  border-bottom: 1px solid var(--cs-line);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.csInfo div {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+
+.csInfo dt {
+  flex-shrink: 0;
+  color: var(--cs-faint);
+  font-weight: 600;
+}
+
+.csInfo dd {
+  color: #fff;
+}
+
+.csLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.csBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.csBtnPrimary {
+  background-color: var(--cs-accent-btn);
+  border-color: var(--cs-accent-btn);
+}
+
+.csIcon {
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .csBtn:hover {
+    border-color: #fff;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .csBtnPrimary:hover {
+    background-color: var(--cs-accent-btn-hover);
+    border-color: var(--cs-accent-btn-hover);
+  }
+}
+
+/* ── 핵심 수치 ── */
+.csMetricsWrap {
+  padding-top: 40px;
+}
+
+.csMetrics {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+/* 넓은 화면은 한 줄(4개), 그보다 좁으면 2×2 — 3 + 1로 하나만 남는 줄을 막는다 */
+@media (max-width: 1000px) {
+  .csMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.csMetric {
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--cs-card);
+  border: 1px solid var(--cs-line);
+  min-width: 0;
+}
+
+.csMetricValue {
+  font-size: clamp(30px, 4vw, 38px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.csMetricUnit {
+  margin-left: 3px;
+  font-size: 0.5em;
+  font-weight: 600;
+  color: var(--cs-accent-text);
+}
+
+.csMetricLabel {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.csMetricNote {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--cs-muted);
+}
+
+.csMetricNote strong {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+}
+
+/* ── 문제와 해결(STAR) ── */
+.csStar {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.csStarItem {
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: var(--cs-card);
+  border: 1px solid var(--cs-line);
+  border-top: 3px solid rgba(255, 255, 255, 0.22);
+}
+
+.csStar-action,
+.csStar-result {
+  border-top-color: var(--cs-accent);
+}
+
+.csStarHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #fff;
+}
+
+.csStarLetter {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.csStar-action .csStarLetter,
+.csStar-result .csStarLetter {
+  background: rgba(221, 76, 98, 0.2);
+  color: #ff9aab; /* 분홍 배경 칩 위에서도 4.5:1 이상 */
+}
+
+.csStarItem p {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* ── 역할과 기여 ── */
+.csContrib {
+  display: grid;
+  gap: 16px;
+}
+
+.csContribTwo {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.csContribCol {
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: var(--cs-card);
+  border: 1px solid var(--cs-line);
+  max-width: calc(var(--cs-prose) + 48px);
+}
+
+.csContribTeam {
+  background: transparent;
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.csContribNote {
+  margin: -4px 0 12px;
+  font-size: 13px;
+  color: var(--cs-muted);
+}
+
+.csList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: var(--cs-prose);
+}
+
+.csList li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.csList li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cs-accent);
+}
+
+.csListMuted li {
+  color: var(--cs-muted);
+}
+
+.csListMuted li::before {
+  background: transparent;
+  border: 1.5px solid var(--cs-faint);
+}
+
+/* ── 기술 심화 ── */
+.csDives {
+  display: flex;
+  flex-direction: column;
+}
+
+.csDive {
+  padding: 28px 0;
+  border-top: 1px solid var(--cs-line);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.csDive:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.csDiveTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: clamp(18px, 2.4vw, 21px);
+  line-height: 1.4;
+  color: #fff;
+}
+
+.csDiveNum {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--cs-accent-text);
+}
+
+.csSteps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 6px;
+  counter-reset: step;
+}
+
+.csSteps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #fff;
+  counter-increment: step;
+}
+
+.csSteps li::before {
+  content: counter(step);
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(221, 76, 98, 0.18);
+  color: #ff9aab; /* 분홍 배경 칩 위에서도 4.5:1 이상 */
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.csSteps li::after {
+  content: "→";
+  margin-left: 2px;
+  color: var(--cs-faint);
+}
+
+.csSteps li:last-child::after {
+  content: none;
+}
+
+/* ── 화면 ── */
+.csFigures {
+  display: grid;
+  gap: 24px;
+}
+
+.csFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--cs-line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.csFigureLink {
+  display: block;
+  border-radius: 14px;
+}
+
+.csFigure figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--cs-muted);
+}
+
+/* ── 기술 스택 ── */
+.csStack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.csStackLabel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.csStackHint {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--cs-faint);
+}
+
+.csChips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.csChip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.csChipSub {
+  background: transparent;
+  border-style: dashed;
+  color: var(--cs-muted);
+}
+
+/* ── 이전 · 다음 ── */
+.csPager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 64px;
+  padding-top: 28px;
+  border-top: 1px solid var(--cs-line);
+}
+
+.csPagerLink {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--cs-line);
+  background: var(--cs-card);
+  min-width: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.csPagerNext {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.csPagerDir {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--cs-muted);
+}
+
+.csPagerTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .csPagerLink:hover {
+    border-color: rgba(221, 76, 98, 0.6);
+    background: rgba(221, 76, 98, 0.08);
+  }
+}
+
+/* ── 마무리 연락 ── */
+.csCta {
+  margin: 48px 0 0;
+  padding: clamp(24px, 5vw, 40px);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(221, 76, 98, 0.16), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(221, 76, 98, 0.3);
+}
+
+.csCtaTitle {
+  font-size: clamp(22px, 3.4vw, 28px);
+  line-height: 1.35;
+  color: #fff;
+}
+
+.csCtaDesc {
+  margin-top: 8px;
+  color: var(--cs-muted);
+  font-size: 15px;
+}
+
+.csCtaLinks {
+  margin-top: 20px;
+}
+
+.csFooter {
+  max-width: var(--cs-width);
+  margin: 0 auto;
+  padding: 40px var(--cs-pad) 48px;
+  font-size: 13px;
+  color: var(--cs-faint);
+}
+
+.csFooter a {
+  color: var(--cs-faint);
+}
+
+/* ── 진입 애니메이션(움직임 줄이기 설정이면 끈다) ── */
+@media (prefers-reduced-motion: no-preference) {
+  .csHero,
+  .csMetricsWrap {
+    animation: csRise 0.5s ease-out both;
+  }
+
+  .csMetricsWrap {
+    animation-delay: 0.08s;
+  }
+
+  .csBadgeDot {
+    animation: csPulse 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes csRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes csPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.6);
+  }
+}
+
+/* ── 반응형 ── */
+@media (max-width: 760px) {
+  .csStar,
+  .csContribTwo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .csSection {
+    padding-top: 44px;
+  }
+
+  .csStarItem,
+  .csContribCol {
+    padding: 18px;
+  }
+
+  .csInfo {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .csMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .csMetric {
+    padding: 14px;
+  }
+
+  .csMetricLabel {
+    font-size: 14px;
+  }
+
+  .csPager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .csPagerNext {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .csBtn {
+    padding: 10px 18px;
+  }
+
+  .csCtaLinks .csBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 359px) {
+  .csMetrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

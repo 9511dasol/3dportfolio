@@ -478,6 +478,61 @@
     }
   }
   
+  /* 상세 페이지 링크(주) + 외부 서비스 · 코드 링크(보조) */
+  .pActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+  }
+
+  /* 흰 글자 대비 4.5:1 이상이 되도록 강조색을 조금 어둡게 */
+  .pLinkPrimary {
+    background-color: #c93d53;
+    border-color: #c93d53;
+  }
+
+  .pLinkSub {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.3);
+    text-underline-offset: 4px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
+
+  .pImgOverlay .pImgOverlayText {
+    font-size: 18px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background-color: #dd4c62;
+  }
+
+  .pLink:focus-visible,
+  .pLinkSub:focus-visible,
+  .pImg:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .pLinkPrimary:hover {
+      background-color: #b8344a;
+      border-color: #b8344a;
+    }
+
+    .pLinkSub:hover {
+      color: #fff;
+      text-decoration-color: #fff;
+    }
+  }
+
   @media (max-width: 1536px) {
     .pItem {
       gap: 50px;

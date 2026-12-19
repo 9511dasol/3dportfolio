@@ -1,0 +1,65 @@
+.nf {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 20px;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.nfCode {
+  font-size: clamp(64px, 18vw, 120px);
+  font-weight: 800;
+  line-height: 1;
+  color: #dd4c62;
+  letter-spacing: 4px;
+}
+
+.nfTitle {
+  font-size: clamp(22px, 5vw, 32px);
+}
+
+.nfDesc {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 300;
+}
+
+.nfActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.nfBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nfBtnPrimary {
+  /* 흰 글자 대비 4.5:1 이상 */
+  background-color: #c93d53;
+  border-color: #c93d53;
+}
+
+@media (hover: hover) {
+  .nfBtn:hover {
+    border-color: #fff;
+  }
+}
+
+.nfBtn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}

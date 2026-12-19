@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import "./portfolio.css";
 import { motion, useInView, useScroll, useTransform } from "motion/react";
+import { Link } from "react-router-dom";
+import { casePath, isCaseId } from "../../data/cases/ids";
+import { preloadProjectDetail } from "../../routes/lazyPages";
 import {
   MAIN_PROJECTS,
   NUM_PORTFOLIO_ITEMS,
@@ -49,6 +52,14 @@ const LINK_LABELS = {
 
 const linkLabel = (item) => LINK_LABELS[item.linkType] ?? LINK_LABELS.service;
 
+// 상세 페이지 링크에 마우스를 올리거나 포커스하면 상세 페이지 묶음을 미리 받는다.
+const preloadProps = {
+  onPointerEnter: preloadProjectDetail,
+  onFocus: preloadProjectDetail,
+};
+
+const MotionLink = motion.create(Link);
+
 const StackChips = ({ list }) =>
   list.map((tech) => (
     <div className="pStackItem" key={tech.name}>
@@ -62,17 +73,27 @@ const ListItem = ({ item, index }) => {
   const isInView = useInView(ref, { margin: "-100px", once: true });
   const [imgLoaded, setImgLoaded] = useState(false);
   const info = [item.period, item.team, item.role].filter(Boolean);
+  // 상세 페이지가 있으면 캡처 이미지는 상세 페이지로, 없으면 예전처럼 외부 링크로 연결한다.
+  const detailPath = isCaseId(item.id) ? casePath(item.id) : null;
+  // 상세 페이지 이미지 링크는 아래 '자세히 보기' 버튼과 목적지가 같으므로, 키보드 · 화면 읽기
+  // 프로그램에서는 건너뛰게 해 같은 링크가 두 번 읽히지 않게 한다(마우스 클릭은 그대로 동작).
+  const imgLinkProps = detailPath
+    ? { to: detailPath, tabIndex: -1, "aria-hidden": true, ...preloadProps }
+    : {
+        href: item.link,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        "aria-label": `${item.title} ${linkLabel(item)} (새 창)`,
+      };
+  const ImgLink = detailPath ? MotionLink : motion.a;
 
   return (
     <div className="pItem" ref={ref}>
-      <motion.a
+      <ImgLink
         variants={imgVariants}
         animate={isInView ? "animate" : "initial"}
         className="pImg"
-        href={item.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${item.title} ${linkLabel(item)} (새 창)`}
+        {...imgLinkProps}
       >
         {!imgLoaded && <div className="pImgSkeleton" />}
         <img
@@ -83,9 +104,9 @@ const ListItem = ({ item, index }) => {
           style={{ opacity: imgLoaded ? 1 : 0, transition: "opacity 0.4s ease" }}
         />
         <div className="pImgOverlay" aria-hidden="true">
-          <span>↗</span>
+          {detailPath ? <span className="pImgOverlayText">자세히 보기 →</span> : <span>↗</span>}
         </div>
-      </motion.a>
+      </ImgLink>
       <motion.div
         variants={textVariants}
         animate={isInView ? "animate" : "initial"}
@@ -125,16 +146,30 @@ const ListItem = ({ item, index }) => {
             <StackChips list={item.integrated} />
           </motion.div>
         )}
-        {item.link && (
-          <motion.a
-            variants={textVariants}
-            href={item.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pLink"
-          >
-            {linkLabel(item)} <span aria-hidden="true">→</span>
-          </motion.a>
+        {(detailPath || item.link) && (
+          <motion.div variants={textVariants} className="pActions">
+            {detailPath && (
+              <Link
+                to={detailPath}
+                className="pLink pLinkPrimary"
+                aria-label={`${item.title} 자세히 보기`}
+                {...preloadProps}
+              >
+                자세히 보기 <span aria-hidden="true">→</span>
+              </Link>
+            )}
+            {item.link && (
+              <a
+                href={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={detailPath ? "pLinkSub" : "pLink"}
+                aria-label={`${item.title} ${linkLabel(item)} (새 창)`}
+              >
+                {linkLabel(item)} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </motion.div>
         )}
       </motion.div>
     </div>
