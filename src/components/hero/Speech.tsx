@@ -1,9 +1,9 @@
 import { TypeAnimation } from "react-type-animation";
 import { motion } from "motion/react";
 const texts = [
-  "React · Next.js로 프론트엔드를 개발하는 한다솔입니다.",
+  "화면부터 서버까지 직접 만들어 배포하는 한다솔입니다.",
   "AI 판단이 실시간으로 스트리밍되는 화면을 만듭니다.",
-  "90MB 엑셀 파싱을 309.9초에서 1.1초로 줄였습니다.",
+  "FastAPI 서버에서 90MB 엑셀 파싱을 1.1초로 줄였습니다.",
 ];
 const sequence = texts.flatMap((text) => [text, 2000]);
 function Speech() {
