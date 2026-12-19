@@ -225,7 +225,7 @@
     border-radius: 20px;
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid rgba(255, 255, 255, 0.15);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
     color: rgba(255, 255, 255, 0.55);
     letter-spacing: 0.6px;
@@ -240,7 +240,7 @@
     border-radius: 20px;
     background-color: rgba(221, 76, 98, 0.12);
     border: 1px solid rgba(221, 76, 98, 0.35);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     color: #dd4c62;
     letter-spacing: 0.5px;
@@ -312,7 +312,7 @@
     border-radius: 20px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
     color: rgba(255, 255, 255, 0.7);
     letter-spacing: 0.3px;
@@ -340,7 +340,7 @@
   }
 
   .pStackLabel {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     color: rgba(255, 255, 255, 0.5);
     letter-spacing: 0.3px;
@@ -442,12 +442,39 @@
   }
 
   .pOtherFoot a {
+    position: relative;
     font-size: 12px;
     font-weight: 500;
     color: #fff;
     text-decoration: underline;
     text-underline-offset: 3px;
     white-space: nowrap;
+  }
+
+  /* 글자 줄(약 15px)만으로는 누르기 영역이 작다 — 보이지 않는 덧판으로 높이 24px 이상을 확보한다.
+     줄 높이를 늘리면 카드가 길어져 320x568 화면의 배치가 밀리므로 레이아웃에는 영향이 없게 둔다. */
+  .pOtherFoot a::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    bottom: -5px;
+    left: -4px;
+    right: -4px;
+  }
+
+  /* 터치 화면은 44px 이상. 오른쪽 아래 검색 버튼과 겹치지 않도록 아래보다 위로 더 넓힌다 */
+  @media (hover: none) and (pointer: coarse) {
+    .pOtherFoot a::after {
+      top: -22px;
+      bottom: -6px;
+      left: -8px;
+      right: -8px;
+    }
+  }
+
+  .pOtherFoot a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
   }
 
   .pLink {
@@ -547,6 +574,27 @@
       font-size: 48px;
     }
   }
+
+  /* 1920px보다 넓은 화면(2560 등): 슬라이드는 화면 전폭(100vw)이어야 가로 이동 거리가 맞으므로
+     칸 자체는 두고 이미지 · 글 폭만 1920px 화면의 크기(768px)에서 멈춰 가운데에 모은다.
+     1920px 이하에서는 40% ≤ 768px이라 달라지지 않는다. */
+  @media (min-width: 1921px) {
+    .pImg,
+    .pText {
+      max-width: 718px; /* 718 × 2 + 간격 100 = 1536px, 다른 구간의 최대 폭과 맞춘다 */
+    }
+  }
+
+  /* 낮은 데스크톱 창(1280x600, 1366x650 등): 80px 진행 원이 '그 외 프로젝트'의 번호 · 제목과 겹친다.
+     원을 50px로 줄이고 위쪽 16px로 붙인다. 540px 이하 가로 화면은 아래 규칙에서 숨긴다. */
+  @media (orientation: landscape) and (max-height: 700px) {
+    .pProgress {
+      width: 50px;
+      height: 50px;
+      bottom: calc(100vh - 66px);
+      bottom: calc(100svh - 66px);
+    }
+  }
   
   /* 세로형 화면(폰·세로 태블릿)만 위아래 배치로 바꾼다.
      가로형 태블릿(1024x768)은 좌우 배치가 남는 높이에 더 잘 맞는다. */
@@ -602,7 +650,7 @@
     }
 
     .pStackItem {
-      font-size: 10px;
+      font-size: 11px; /* 작은 폰 · 가로 폰은 한 화면에 들어가야 해서 11px(기존 10~11px) */
       padding: 4px 9px;
     }
 
@@ -691,9 +739,10 @@
       line-height: 1.5;
     }
 
+    /* 12px 아래로는 줄이지 않는다(링크 · 스택 글자 최소 크기) */
     .pOtherStack,
     .pOtherFoot a {
-      font-size: 11px;
+      font-size: 12px;
     }
   }
 
@@ -712,8 +761,9 @@
       padding: 9px 12px;
     }
 
+    /* 링크 · 스택 글자를 12px로 올리며 늘어난 높이(카드당 약 2px)를 카드 사이 간격에서 되찾는다 */
     .pOtherGrid {
-      gap: 7px;
+      gap: 5px;
     }
 
     .pItem {
@@ -730,7 +780,7 @@
 
     .pInfo {
       margin-top: 0;
-      font-size: 11px;
+      font-size: 11px; /* 작은 폰 · 가로 폰은 한 화면에 들어가야 해서 11px(기존 10~11px) */
     }
 
     .pStack {
@@ -766,6 +816,17 @@
 
   /* 가로로 돌린 폰(844x390, 667x375 등): 좌우 배치로 되돌리고 텍스트를 압축 */
   @media (orientation: landscape) and (max-height: 540px) {
+    /* 가로 폰은 높이가 빠듯해 라벨 · 배지를 11px로 둔다(기존 10~11px) */
+    .pCategory,
+    .pBadge,
+    .pStackLabel {
+      font-size: 11px;
+    }
+
+    .pStack {
+      gap: 6px;
+    }
+
     .pItem {
       flex-direction: row;
       gap: 24px;
@@ -796,8 +857,8 @@
     }
 
     .pStackItem {
-      font-size: 10px;
-      padding: 3px 8px;
+      font-size: 11px; /* 작은 폰 · 가로 폰은 한 화면에 들어가야 해서 11px(기존 10px) */
+      padding: 2px 7px;
     }
 
     .pLink {
@@ -807,7 +868,7 @@
 
     .pInfo {
       margin-top: 0;
-      font-size: 11px;
+      font-size: 11px; /* 작은 폰 · 가로 폰은 한 화면에 들어가야 해서 11px(기존 10~11px) */
     }
 
     .pStackSub {

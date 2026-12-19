@@ -63,7 +63,9 @@
 }
 
 .spdClear {
+  position: relative; /* 터치 기기에서 누르는 영역(::after)의 기준 */
   flex: none;
+  min-height: 24px; /* 어느 기기에서든 누르는 높이 24px 이상 */
   border: 1px solid var(--cs-line);
   border-radius: 6px;
   background: transparent;
@@ -356,6 +358,18 @@
 
   .spdExample {
     padding: 8px 12px;
+  }
+
+  .spdClear {
+    min-width: 44px;
+  }
+
+  /* 보이는 버튼(높이 약 28px)은 그대로 두고, 보이지 않는 덧판으로 누르는 높이를 44px 이상으로.
+     입력 줄 위아래 여백(14px) 안에 들어가므로 다른 요소와 겹치지 않는다 */
+  .spdClear::after {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
   }
 }
 

@@ -26,8 +26,9 @@ const STAR_BLOCKS: { key: keyof CaseStar; letter: string; label: string }[] = [
 const DEMOS: Record<CaseDemoId, { title: string; intro: string; Component: LazyExoticComponent<ComponentType> }> = {
   "stock-palette": {
     title: "⌘K 검색 팔레트 직접 해 보기",
+    // 「…무시)을」처럼 닫는 괄호 뒤에 조사를 붙이면 괄호 뒤에서 줄이 바뀌어 「을」만 다음 줄로 떨어진다 — 괄호를 문장 끝으로 옮겼다
     intro:
-      "AIOT21 Stock의 종목 검색 규칙(초성 검색 · 접두어 범위 지정 · 등급 안 시가총액순 · 한글 조합 중 Enter 무시)을 브라우저 안에서 그대로 돌려 봅니다. 서버 없이 예시 종목으로 동작합니다.",
+      "AIOT21 Stock의 종목 검색 규칙을 브라우저 안에서 그대로 돌려 봅니다(초성 검색 · 접두어 범위 지정 · 등급 안 시가총액순 · 한글 조합 중 Enter 무시). 서버 없이 예시 종목으로 동작합니다.",
     Component: lazy(() => import("../components/demo/StockPaletteDemo")),
   },
 };

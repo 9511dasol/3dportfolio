@@ -218,7 +218,8 @@ const SitePalette = ({ open, onClose, onRun }: Props) => {
                 window.setTimeout(() => runActiveRef.current(), 0);
               }
             }}
-            placeholder="프로젝트 · 메뉴 검색 (초성도 돼요: ㅇㄹ)"
+            /* 320px 폭에서도 잘리지 않게 짧게 — 초성 안내는 아래 안내 줄에 둔다 */
+            placeholder="프로젝트 · 메뉴 검색"
             role="combobox"
             aria-label="사이트 검색"
             aria-expanded={hits.length > 0}
@@ -241,11 +242,11 @@ const SitePalette = ({ open, onClose, onRun }: Props) => {
         </div>
         {hits.length === 0 && <p className="spEmpty">일치하는 항목이 없습니다.</p>}
         <p className="spFoot spFootTouch" aria-hidden="true">
-          항목을 눌러 이동 · 바깥을 누르면 닫힘
+          초성 검색 가능(ㅇㄹ) · 항목을 눌러 이동 · 바깥을 누르면 닫힘
         </p>
         <p className="spFoot spFootKeys" aria-hidden="true">
           <kbd>↑</kbd>
-          <kbd>↓</kbd> 이동 <kbd>Enter</kbd> 실행 <kbd>Esc</kbd> 닫기
+          <kbd>↓</kbd> 이동 <kbd>Enter</kbd> 실행 <kbd>Esc</kbd> 닫기 · 초성 검색 가능(ㅇㄹ)
         </p>
         <p className="srOnly" role="status" aria-live="polite">
           {searching ? (hits.length > 0 ? `결과 ${hits.length}건` : "일치하는 항목이 없습니다") : ""}

@@ -155,7 +155,9 @@
 
     .serviceBadge {
         height: 22px;
-        font-size: 11px;
+        /* 배지 글자는 12px 아래로 내리지 않는다(작은 화면 가독성 하한) */
+        font-size: 12px;
+        padding: 0 12px;
     }
 
     .serviceValue {
@@ -165,5 +167,54 @@
     .serviceLabel {
         margin-top: 2px;
         font-size: 12px;
+    }
+}
+
+/* 키가 낮은 폰 세로(375x667·360x640 등): 한 화면(100svh)에 제목과 카드 4장이 모두 들어오도록
+   간격을 줄이고, 아래쪽은 오른쪽 아래 고정 검색 버튼(44px + 여백 12px)만큼 비워 둔다.
+   (max-width: 768px) 규칙 뒤에 두어 그 값을 덮어쓴다. */
+@media (max-width: 768px) and (max-height: 700px) and (orientation: portrait) {
+    .sSection {
+        padding-bottom: 48px;
+    }
+
+    .sTitle {
+        font-size: clamp(28px, 9vw, 36px);
+        margin-bottom: 16px;
+    }
+
+    .serviceList {
+        gap: 8px;
+    }
+
+    .service {
+        padding: 14px 18px;
+        gap: 8px;
+    }
+}
+
+/* 더 낮은 폰(320x568 등): 제목·카드를 한 단계 더 압축 */
+@media (max-width: 768px) and (max-height: 600px) and (orientation: portrait) {
+    .sTitle {
+        font-size: 28px;
+        margin-bottom: 12px;
+    }
+
+    .service {
+        padding: 12px 16px;
+        gap: 6px;
+    }
+
+    .serviceBadge {
+        height: 24px;
+        padding: 0 12px;
+    }
+
+    .serviceValue {
+        font-size: 24px;
+    }
+
+    .serviceLabel {
+        margin-top: 2px;
     }
 }

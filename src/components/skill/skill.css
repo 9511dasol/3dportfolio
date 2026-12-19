@@ -49,8 +49,9 @@
     margin-top: 12px;
 }
 
+/* 라벨도 본문 최소 크기(12px) 이상으로 */
 .skRow dt {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 1.5px;
     color: rgba(255, 255, 255, 0.55);
@@ -93,6 +94,12 @@
 @media (max-width: 1279px) {
     .skGrid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* 2열·1열에서는 섹션이 화면보다 길어질 수 있다 — 끝까지 내렸을 때 마지막 카드가
+       오른쪽 아래 고정 검색 버튼(폰 44px+12px, 데스크톱 40px+20px)에 가리지 않도록 아래 여백을 둔다 */
+    .skill {
+        padding-bottom: 76px;
     }
 
     .skTitle {

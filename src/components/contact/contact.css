@@ -173,8 +173,39 @@
 
   .contactSub {
     display: inline-flex;
+    align-items: center;
     gap: 8px;
     color: rgba(255, 255, 255, 0.8);
+  }
+
+  /* 글자 높이(17px)만으로는 누르기 어려워 링크 상자를 최소 24px로 키운다.
+     inline-flex + align-items로 글자는 가운데에 두어 보이는 모양은 그대로다. */
+  .contactLinks a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+  }
+
+  /* 터치 기기: 누르는 영역을 44x44px 이상으로 키운다.
+     짧은 Blog(29px)·GitHub(45px)는 min-width를 주고 글자를 가운데 둔다. */
+  @media (hover: none) and (pointer: coarse) {
+    .contactLinks a {
+      min-height: 44px;
+    }
+
+    .contactSub a {
+      min-width: 44px;
+      justify-content: center;
+    }
+
+    /* 링크 사이 간격은 늘어난 상자가 대신하므로 줄여 줄바꿈을 늘리지 않는다 */
+    .contactLinks {
+      row-gap: 0;
+    }
+
+    .contactSub {
+      gap: 4px;
+    }
   }
 
   @media (max-width: 1280px) {

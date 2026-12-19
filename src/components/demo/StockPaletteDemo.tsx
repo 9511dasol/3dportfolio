@@ -173,7 +173,8 @@ const StockPaletteDemo = () => {
                 window.setTimeout(() => chooseActiveRef.current(), 0);
               }
             }}
-            placeholder="종목명 · 초성 · 코드 · 티커 (예: ㅅㅅ)"
+            /* 320px 폭에서도 잘리지 않게 짧게 — 초성 예시(ㅅㅅ)는 아래 「눌러 보기」에 있다 */
+            placeholder="종목명 · 초성 · 코드 · 티커"
             role="combobox"
             aria-label="종목 검색 데모"
             aria-expanded={flat.length > 0}
