@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import ErrorBoundary from "../ErrorBoundary.jsx";
+import ErrorBoundary from "../ErrorBoundary";
 import type { SiteCommand as Command } from "./siteCommands";
+import { detectPlatform, isPaletteShortcut, shortcutAria, shortcutLabel } from "./platform";
 import "./siteCommand.css";
 
 // 사이트 전체 ⌘K(Windows는 Ctrl+K) 팔레트를 여는 버튼 · 단축키. 창(SitePalette)은 따로 받는다:
@@ -14,8 +15,7 @@ type PaletteProps = { open: boolean; onClose: () => void; onRun: (command: Comma
 
 const loadPalette = () => import("./SitePalette");
 
-const IS_APPLE = typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
-const SHORTCUT_LABEL = IS_APPLE ? "⌘K" : "Ctrl K";
+const PLATFORM = detectPlatform(typeof navigator === "undefined" ? undefined : navigator);
 const TOAST_MS = 2600;
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -114,11 +114,10 @@ const SiteCommand = () => {
     [ensurePalette, notify],
   );
 
-  // ⌘K / Ctrl+K: 열려 있으면 닫는다. 한글 조합 중에는 가로채지 않는다.
+  // ⌘K(Apple) / Ctrl+K(Windows · Android · 그 밖): 열려 있으면 닫는다. 규칙은 platform.ts.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.isComposing || !(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey) return;
-      if (event.key.toLowerCase() !== "k" && event.code !== "KeyK") return;
+      if (!isPaletteShortcut(event, PLATFORM)) return;
       event.preventDefault();
       toggle();
     };
@@ -193,15 +192,15 @@ const SiteCommand = () => {
         onPointerEnter={() => void ensurePalette()}
         aria-label="사이트 검색 열기"
         aria-haspopup="dialog"
-        aria-keyshortcuts={IS_APPLE ? "Meta+K" : "Control+K"}
+        aria-keyshortcuts={shortcutAria(PLATFORM)}
       >
         <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
           <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
           <path d="m13 13 4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
-        <span>검색</span>
+        <span className="scLabel">검색</span>
         <kbd className="scKbd" aria-hidden="true">
-          {SHORTCUT_LABEL}
+          {shortcutLabel(PLATFORM)}
         </kbd>
       </button>
 

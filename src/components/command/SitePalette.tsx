@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { searchCommands, GROUP_ORDER, type CommandHit, type SiteCommand } from "./siteCommands";
+import { isTouchKeyboard } from "./platform";
 import "./sitePalette.css";
 
 // 사이트 전체 ⌘K 팔레트(창). 처음 열 때 따로 받는다 — 여는 단축키와 버튼은 SiteCommand.tsx.
@@ -56,6 +57,21 @@ const SitePalette = ({ open, onClose, onRun }: Props) => {
 
   useEffect(() => setActive(0), [query]);
 
+  // 모바일: 화면 키보드가 올라오면 보이는 높이(visualViewport)가 줄어든다. 그 높이를 CSS 변수로 넘겨
+  // 결과 목록이 키보드 뒤로 숨지 않게 한다(iOS Safari는 키보드가 떠도 dvh가 줄지 않는다).
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    const viewport = window.visualViewport;
+    if (!open || !dialog || !viewport) return;
+    const update = () => dialog.style.setProperty("--sp-vvh", `${Math.round(viewport.height)}px`);
+    update();
+    viewport.addEventListener("resize", update);
+    return () => {
+      viewport.removeEventListener("resize", update);
+      dialog.style.removeProperty("--sp-vvh");
+    };
+  }, [open]);
+
   // 고른 항목이 보이도록 목록만 스크롤한다.
   useEffect(() => {
     const list = listRef.current;
@@ -68,9 +84,19 @@ const SitePalette = ({ open, onClose, onRun }: Props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeIndex]);
 
+  // 조합 중에 누른 화면 키보드 Enter는 조합이 끝난 뒤(검색어가 확정된 뒤) 실행한다.
+  const pendingEnterRef = useRef(false);
+  const runActiveRef = useRef<() => void>(() => undefined);
+  runActiveRef.current = () => {
+    if (activeIndex >= 0) onRun(hits[activeIndex].command);
+  };
+
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    // 한글 조합 중의 Enter는 글자 확정용이다.
-    if (composingRef.current || event.nativeEvent.isComposing || event.keyCode === 229) return;
+    // 한글 조합 중의 Enter는 글자 확정용이다(데스크톱). 화면 키보드에서는 조합이 끝나면 실행한다.
+    if (composingRef.current || event.nativeEvent.isComposing || event.keyCode === 229) {
+      if (event.key === "Enter" && isTouchKeyboard()) pendingEnterRef.current = true;
+      return;
+    }
     if (hits.length === 0) return;
     switch (event.key) {
       case "ArrowDown":
@@ -186,6 +212,11 @@ const SitePalette = ({ open, onClose, onRun }: Props) => {
             }}
             onCompositionEnd={() => {
               composingRef.current = false;
+              if (pendingEnterRef.current) {
+                pendingEnterRef.current = false;
+                // 조합 확정에 따른 입력값 갱신 · 다시 그리기가 끝난 뒤 실행한다.
+                window.setTimeout(() => runActiveRef.current(), 0);
+              }
             }}
             placeholder="프로젝트 · 메뉴 검색 (초성도 돼요: ㅇㄹ)"
             role="combobox"
@@ -199,6 +230,7 @@ const SitePalette = ({ open, onClose, onRun }: Props) => {
             autoCapitalize="off"
             spellCheck={false}
             enterKeyHint="go"
+            inputMode="search"
           />
           <button type="button" className="spClose" onClick={onClose}>
             닫기
@@ -208,7 +240,10 @@ const SitePalette = ({ open, onClose, onRun }: Props) => {
           {body}
         </div>
         {hits.length === 0 && <p className="spEmpty">일치하는 항목이 없습니다.</p>}
-        <p className="spFoot" aria-hidden="true">
+        <p className="spFoot spFootTouch" aria-hidden="true">
+          항목을 눌러 이동 · 바깥을 누르면 닫힘
+        </p>
+        <p className="spFoot spFootKeys" aria-hidden="true">
           <kbd>↑</kbd>
           <kbd>↓</kbd> 이동 <kbd>Enter</kbd> 실행 <kbd>Esc</kbd> 닫기
         </p>

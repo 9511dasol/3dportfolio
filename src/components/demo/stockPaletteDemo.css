@@ -335,3 +335,31 @@
     font-size: 16px; /* iOS가 입력창에 초점을 줄 때 확대하지 않도록 */
   }
 }
+
+/* 키 안내는 키보드 기기에서만, 터치 안내는 터치 기기에서만 */
+.spdKeysTouch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .spdKeysDesktop {
+    display: none;
+  }
+
+  .spdKeysTouch {
+    display: block;
+  }
+
+  .spdOption {
+    padding: 11px 10px; /* 손가락으로 누르기 쉬운 높이 */
+  }
+
+  .spdExample {
+    padding: 8px 12px;
+  }
+}
+
+.spdOption,
+.spdExample {
+  -webkit-tap-highlight-color: transparent;
+}

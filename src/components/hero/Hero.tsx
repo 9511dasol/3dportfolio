@@ -1,11 +1,11 @@
 import "./hero.css";
-import { motion } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import Speech from "./Speech";
 import Shape from "./Shape";
 import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import "boxicons/css/boxicons.min.css";
-const followVariants = {
+const followVariants: Variants = {
   initial: {
     y: -100,
     opacity: 0,

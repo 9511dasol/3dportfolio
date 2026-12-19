@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { GRADE_LABEL } from "../../lib/search/hangul";
+import { isTouchKeyboard } from "../command/platform";
 import { DEMO_STOCKS, EXAMPLE_QUERIES } from "./stockData";
 import {
   modeLabel,
@@ -92,10 +93,20 @@ const StockPaletteDemo = () => {
     setRecent((list) => [stock, ...list.filter((item) => item.code !== stock.code)].slice(0, RECENT_LIMIT));
   };
 
+  const pendingEnterRef = useRef(false);
+  const chooseActiveRef = useRef<() => void>(() => undefined);
+  chooseActiveRef.current = () => {
+    if (activeIndex >= 0) choose(flat[activeIndex].stock);
+  };
+
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     // 한글 조합 중의 Enter · 방향키는 글자 확정용이다 — 목록 선택으로 가로채지 않는다.
     // (Safari는 조합을 끝내는 keydown에 isComposing=false · keyCode 229를 보낸다)
-    if (composingRef.current || event.nativeEvent.isComposing || event.keyCode === 229) return;
+    // 화면 키보드(휴대폰)의 Enter는 '검색' 버튼이라, 조합이 끝난 뒤 선택까지 이어서 한다.
+    if (composingRef.current || event.nativeEvent.isComposing || event.keyCode === 229) {
+      if (event.key === "Enter" && isTouchKeyboard()) pendingEnterRef.current = true;
+      return;
+    }
 
     switch (event.key) {
       case "ArrowDown":
@@ -157,6 +168,10 @@ const StockPaletteDemo = () => {
             }}
             onCompositionEnd={() => {
               composingRef.current = false;
+              if (pendingEnterRef.current) {
+                pendingEnterRef.current = false;
+                window.setTimeout(() => chooseActiveRef.current(), 0);
+              }
             }}
             placeholder="종목명 · 초성 · 코드 · 티커 (예: ㅅㅅ)"
             role="combobox"
@@ -171,6 +186,7 @@ const StockPaletteDemo = () => {
             autoCapitalize="off"
             spellCheck={false}
             enterKeyHint="search"
+            inputMode="search"
           />
           {raw && (
             <button
@@ -274,7 +290,10 @@ const StockPaletteDemo = () => {
         </div>
 
         <div className="spdFoot">
-          <p id={`${baseId}-help`} className="spdKeys">
+          <p className="spdKeys spdKeysTouch" aria-hidden="true">
+            종목을 눌러 선택
+          </p>
+          <p id={`${baseId}-help`} className="spdKeys spdKeysDesktop">
             <kbd>↑</kbd>
             <kbd>↓</kbd> 이동 <kbd>Enter</kbd> 선택 <kbd>Esc</kbd> 지우기
           </p>

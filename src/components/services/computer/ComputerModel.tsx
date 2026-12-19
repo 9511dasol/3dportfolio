@@ -1,7 +1,21 @@
 import { useGLTF } from "@react-three/drei";
+import type { ThreeElements } from "@react-three/fiber";
+import type * as THREE from "three";
+import type { GLTF } from "three-stdlib";
 
-export function ComputerModel(props) {
-  const { nodes, materials } = useGLTF("/computerModel.glb");
+type ComputerGLTF = GLTF & {
+  nodes: {
+    Object_4: THREE.Mesh;
+    Object_6: THREE.Mesh;
+    Object_8: THREE.Mesh;
+  };
+  materials: {
+    MacBookPro: THREE.Material;
+  };
+};
+
+export function ComputerModel(props: ThreeElements["group"]) {
+  const { nodes, materials } = useGLTF("/computerModel.glb") as unknown as ComputerGLTF;
   return (
     <group {...props} dispose={null}>
       <group position={[0.121, 0.007, 0]}>

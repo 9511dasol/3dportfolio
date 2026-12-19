@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, type CSSProperties } from "react";
 import LazyLoad from "react-lazy-load";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { NUM_PORTFOLIO_ITEMS } from "./components/portfolio/portfolioConstants";
@@ -8,7 +8,7 @@ const Skill = lazy(() => import("./components/skill/Skill"));
 const Portfolio = lazy(() => import("./components/portfolio/Portfolio"));
 const Contact = lazy(() => import("./components/contact/Contact"));
 
-const fallbackStyle = {
+const fallbackStyle: CSSProperties = {
   height: "100%",
   display: "flex",
   flexDirection: "column",
@@ -36,6 +36,11 @@ const SectionFallback = () => (
   </div>
 );
 
+// CSS 사용자 정의 속성(--pcount)을 style에 넣기 위한 타입
+type ContainerStyle = CSSProperties & { "--pcount": number };
+
+const containerStyle: ContainerStyle = { "--pcount": 1 + NUM_PORTFOLIO_ITEMS };
+
 const App = () => {
   // 주소에 #contact 같은 앵커를 달고 처음 들어오면, 브라우저가 앵커를 찾는 시점에는 아직 섹션이
   // 그려지지 않아 맨 위에 머문다. 섹션이 그려진 뒤 직접 이동하고, 위쪽 구간 높이가 늦게 정해지는
@@ -52,7 +57,7 @@ const App = () => {
       document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
     const timers = [0, 300, 1000, 2000].map((ms) => setTimeout(go, ms));
     const stop = () => timers.forEach(clearTimeout);
-    const events = ["wheel", "touchstart", "keydown", "pointerdown"];
+    const events: (keyof WindowEventMap)[] = ["wheel", "touchstart", "keydown", "pointerdown"];
     events.forEach((name) =>
       window.addEventListener(name, stop, { once: true, passive: true })
     );
@@ -66,7 +71,7 @@ const App = () => {
     // --pcount: 포트폴리오 구간 높이(1 + 항목 수) — 자리표시자와 실제 섹션이 같은 단위(svh)를 쓰게 한다.
     // 섹션 껍데기(id)는 항상 렌더링해 첫 로드에서도 #contact 같은 앵커가 동작하게 하고,
     // 무거운 포트폴리오 내용만 화면 근처에서 지연 로드한다.
-    <div className="container" style={{ "--pcount": 1 + NUM_PORTFOLIO_ITEMS }}>
+    <div className="container" style={containerStyle}>
       <section id="home">
         <ErrorBoundary fallback={<HeroFallback />}>
           <Suspense fallback={null}>

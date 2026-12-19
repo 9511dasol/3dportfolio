@@ -10,7 +10,30 @@
  *   CONTACT_FROM    보내는 주소 (선택, 기본값은 Resend 테스트 발신자)
  */
 
-/* global process */
+// @vercel/node 의존성 없이, 이 함수가 실제로 쓰는 만큼만 선언한다.
+interface ContactRequest {
+  method?: string;
+  headers: Record<string, string | string[] | undefined>;
+  body?: unknown;
+  socket?: { remoteAddress?: string };
+}
+
+interface ContactResponse {
+  setHeader(name: string, value: string): unknown;
+  status(code: number): { json(body: unknown): unknown };
+}
+
+interface ContactValue {
+  name: string;
+  email: string;
+  message: string;
+}
+
+type ContactResult =
+  | { error: string; value?: undefined }
+  | { value: ContactValue; error?: undefined };
+
+type RateLimitResult = { ok: true } | { ok: false; retryAfter: number };
 
 const LIMITS = { name: 50, email: 120, message: 2000 };
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -23,9 +46,9 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  */
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
-const buckets = new Map();
+const buckets = new Map<string, { count: number; resetAt: number }>();
 
-function consumeRateLimit(key, now = Date.now()) {
+function consumeRateLimit(key: string, now: number = Date.now()): RateLimitResult {
   for (const [k, bucket] of buckets) {
     if (bucket.resetAt <= now) buckets.delete(k);
   }
@@ -41,15 +64,16 @@ function consumeRateLimit(key, now = Date.now()) {
   return { ok: true };
 }
 
-function clientIp(req) {
+function clientIp(req: ContactRequest): string {
   const forwarded = req.headers["x-forwarded-for"];
   const first = Array.isArray(forwarded) ? forwarded[0] : forwarded;
   return first?.split(",")[0].trim() || req.socket?.remoteAddress || "unknown";
 }
 
 /** 입력을 검증하고 정리한다. 문제가 있으면 { error }, 없으면 { value }. */
-export function validateContact(body) {
-  if (!body || typeof body !== "object") return { error: "요청 형식이 올바르지 않습니다." };
+export function validateContact(input: unknown): ContactResult {
+  if (!input || typeof input !== "object") return { error: "요청 형식이 올바르지 않습니다." };
+  const body = input as Record<string, unknown>;
 
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim() : "";
@@ -68,28 +92,30 @@ export function validateContact(body) {
   return { value: { name: name.replace(/[\r\n]+/g, " "), email, message } };
 }
 
-export default async function handler(req, res) {
+export default async function handler(req: ContactRequest, res: ContactResponse): Promise<unknown> {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "POST 요청만 받습니다." });
   }
 
-  let body = req.body;
+  let body: unknown = req.body;
   if (typeof body === "string") {
     try {
-      body = JSON.parse(body);
+      body = JSON.parse(body) as unknown;
     } catch {
       return res.status(400).json({ error: "요청 형식이 올바르지 않습니다." });
     }
   }
 
   // 허니팟: 사람 눈에 안 보이는 칸이 채워져 있으면 봇이다. 성공한 척하고 버린다.
-  if (body && typeof body.company === "string" && body.company.trim() !== "") {
+  const company = body && typeof body === "object" ? (body as Record<string, unknown>).company : undefined;
+  if (typeof company === "string" && company.trim() !== "") {
     return res.status(200).json({ ok: true });
   }
 
-  const { value, error } = validateContact(body);
-  if (error) return res.status(400).json({ error });
+  const result = validateContact(body);
+  if (result.error !== undefined) return res.status(400).json({ error: result.error });
+  const { value } = result;
 
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO;

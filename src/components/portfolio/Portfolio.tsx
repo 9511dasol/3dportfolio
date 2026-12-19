@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import "./portfolio.css";
-import { motion, useInView, useScroll, useTransform } from "motion/react";
+import { motion, useInView, useScroll, useTransform, type Variants } from "motion/react";
 import { Link } from "react-router-dom";
 import { casePath, isCaseId } from "../../data/cases/ids";
+import type { MainProject, OtherProject, Project, ProjectLinkType, StackItem } from "../../data/projects";
 import { preloadProjectDetail } from "../../routes/lazyPages";
 import {
   MAIN_PROJECTS,
@@ -10,7 +11,7 @@ import {
   OTHER_PROJECTS,
 } from "./portfolioConstants";
 
-const imgVariants = {
+const imgVariants: Variants = {
   initial: {
     x: -500,
     y: 500,
@@ -27,7 +28,7 @@ const imgVariants = {
   },
 };
 
-const textVariants = {
+const textVariants: Variants = {
   initial: {
     x: 500,
     y: 500,
@@ -45,12 +46,12 @@ const textVariants = {
   },
 };
 
-const LINK_LABELS = {
+const LINK_LABELS: Record<ProjectLinkType, string> = {
   service: "서비스 보기",
   code: "코드 보기",
 };
 
-const linkLabel = (item) => LINK_LABELS[item.linkType] ?? LINK_LABELS.service;
+const linkLabel = (item: Project): string => LINK_LABELS[item.linkType ?? "service"];
 
 // 상세 페이지 링크에 마우스를 올리거나 포커스하면 상세 페이지 묶음을 미리 받는다.
 const preloadProps = {
@@ -60,7 +61,7 @@ const preloadProps = {
 
 const MotionLink = motion.create(Link);
 
-const StackChips = ({ list }) =>
+const StackChips = ({ list }: { list: StackItem[] }) =>
   list.map((tech) => (
     <div className="pStackItem" key={tech.name}>
       {tech.icon && <img src={tech.icon} alt="" />}
@@ -68,8 +69,8 @@ const StackChips = ({ list }) =>
     </div>
   ));
 
-const ListItem = ({ item, index }) => {
-  const ref = useRef(null);
+const ListItem = ({ item, index }: { item: MainProject; index: number }) => {
+  const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { margin: "-100px", once: true });
   const [imgLoaded, setImgLoaded] = useState(false);
   const info = [item.period, item.team, item.role].filter(Boolean);
@@ -140,7 +141,7 @@ const ListItem = ({ item, index }) => {
             <StackChips list={item.stack} />
           </motion.div>
         )}
-        {item.integrated?.length > 0 && (
+        {item.integrated && item.integrated.length > 0 && (
           <motion.div variants={textVariants} className="pStack pStackSub">
             <span className="pStackLabel">{item.integratedLabel ?? "연동"}</span>
             <StackChips list={item.integrated} />
@@ -177,8 +178,8 @@ const ListItem = ({ item, index }) => {
 };
 
 // '그 외 프로젝트' — 작은 카드 여러 개를 한 화면에 모아 보여 준다.
-const OtherList = ({ list, index }) => {
-  const ref = useRef(null);
+const OtherList = ({ list, index }: { list: OtherProject[]; index: number }) => {
+  const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { margin: "-100px", once: true });
 
   return (
@@ -240,7 +241,7 @@ const SLIDE_KEYS = [
 const Portfolio = () => {
   const [containerDistance, setContainerDistance] = useState(0);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const calculateDistance = () => {

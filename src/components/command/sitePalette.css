@@ -110,7 +110,9 @@
 
 .spList {
   position: relative; /* 옵션 offsetTop 기준 */
+  /* --sp-vvh: 키보드를 뺀 실제 보이는 높이(SitePalette.tsx). 없으면 dvh → vh 순으로 */
   max-height: min(420px, 56vh);
+  max-height: min(420px, calc(var(--sp-vvh, 100dvh) - 12vh - 150px));
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 6px 0;
@@ -124,6 +126,7 @@
 }
 
 .spOption {
+  -webkit-tap-highlight-color: transparent;
   display: flex;
   align-items: baseline;
   gap: 10px;
@@ -187,17 +190,53 @@
   margin-right: 2px;
 }
 
+/* 팔레트가 열려 있는 동안 뒤 페이지가 같이 스크롤되지 않게(모바일에서 목록 끝까지 밀 때) */
+html:has(.sp[open]) {
+  overflow: hidden;
+  /* Windows처럼 스크롤바가 자리를 차지하는 환경에서 화면이 옆으로 밀리지 않게 자리를 남긴다 */
+  scrollbar-gutter: stable;
+}
+
+/* 키보드 안내는 키보드가 있는 기기에서만, 터치 안내는 터치 기기에서만 */
+.spFootTouch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .spFootKeys {
+    display: none;
+  }
+
+  .spFootTouch {
+    display: block;
+  }
+
+  .spOption {
+    padding: 12px 10px; /* 손가락으로 누르기 쉬운 높이(44px 이상) */
+  }
+
+  .spClose {
+    padding: 6px 12px;
+  }
+}
+
 @media (max-width: 640px) {
+  /* 좁은 화면: 키보드가 아래를 차지하므로 창을 위쪽에 붙인다 */
   .sp {
-    margin-top: 8vh;
+    width: calc(100vw - 16px);
+    margin-top: 8px;
+  }
+
+  .spList {
+    max-height: calc(var(--sp-vvh, 100dvh) - 150px);
   }
 
   .spInput {
-    font-size: 16px; /* iOS 확대 방지 */
+    font-size: 16px; /* iOS가 입력창에 초점을 줄 때 확대하지 않도록 */
   }
 
-  .spFoot {
-    display: none; /* 터치 화면에서는 키 안내가 필요 없다 */
+  .spHint {
+    display: none; /* 좁은 화면에서는 제목 · 묶음만 */
   }
 }
 

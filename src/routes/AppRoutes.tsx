@@ -1,7 +1,7 @@
 import { lazy, Suspense, useLayoutEffect } from "react";
 import { Route, Routes, useNavigationType } from "react-router-dom";
-import App from "../App.jsx";
-import ErrorBoundary from "../components/ErrorBoundary.jsx";
+import App from "../App";
+import ErrorBoundary from "../components/ErrorBoundary";
 import SiteCommand from "../components/command/SiteCommand";
 import { HOME_TITLE } from "../lib/pageMeta";
 import { loadNotFound, loadProjectDetail } from "./lazyPages";
@@ -21,7 +21,7 @@ const HomeRoute = () => {
     document.title = HOME_TITLE;
 
     // 뒤로 · 앞으로 가기(POP)로 돌아왔고 #앵커가 없으면 떠날 때 위치로 되돌린다.
-    // #portfolio 같은 앵커가 있으면 App.jsx의 앵커 처리가 이동을 맡는다.
+    // #portfolio 같은 앵커가 있으면 App.tsx의 앵커 처리가 이동을 맡는다.
     const restoreY =
       navigationType === "POP" && !window.location.hash ? savedHomeScrollY : null;
     let timers: number[] = [];
@@ -36,7 +36,7 @@ const HomeRoute = () => {
 
     // 포트폴리오 구간은 화면에 들어온 뒤에야 내용(스냅 지점)이 생긴다. 그 전에 스냅을 켜면
     // 되돌린 위치나 #앵커 위치가 가까운 다른 섹션으로 끌려가므로, 내용이 그려질 시간을 두고
-    // 위치를 다시 맞춘 다음 스냅을 켠다(#앵커 이동은 App.jsx가 0 · 0.3 · 1 · 2초에 맞춘다).
+    // 위치를 다시 맞춘 다음 스냅을 켠다(#앵커 이동은 App.tsx가 0 · 0.3 · 1 · 2초에 맞춘다).
     // 사용자가 먼저 움직이면 바로 스냅을 켜고 그만둔다.
     if (restoreY === null && !window.location.hash) {
       // 세로 스냅은 홈(섹션 단위 화면)에서만 쓴다 — 상세 페이지는 보통 문서처럼 스크롤한다.

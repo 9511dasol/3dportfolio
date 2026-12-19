@@ -4,7 +4,7 @@ import RichText from "../components/RichText";
 import { getAdjacentCases, getCase, type CaseStudy } from "../data/cases";
 import { casePath } from "../data/cases/ids";
 import type { CaseDemoId, CaseStar } from "../data/cases/types";
-import ErrorBoundary from "../components/ErrorBoundary.jsx";
+import ErrorBoundary from "../components/ErrorBoundary";
 import { SITE_NAME, useDocumentTitle } from "../lib/pageMeta";
 import NotFound from "./NotFound";
 import "./projectDetail.css";

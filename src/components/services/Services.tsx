@@ -1,9 +1,9 @@
 import Counter from "./Counter";
-import { motion, useInView } from "motion/react";
+import { motion, useInView, type Variants } from "motion/react";
 import "./services.css";
 import { useRef } from "react";
 
-const textVariants = {
+const textVariants: Variants = {
   initial: {
     x: -100,
     y: -100,
@@ -19,7 +19,7 @@ const textVariants = {
   },
 };
 
-const listVariants = {
+const listVariants: Variants = {
   initial: {
     x: -100,
     opacity: 0,
@@ -34,8 +34,18 @@ const listVariants = {
   },
 };
 
+// 수치는 count(+unit)로 올라가는 숫자, 또는 value 문자열 그대로 보여준다
+type Metric = {
+  project: string;
+  color: string;
+  label: string;
+  value?: string;
+  count?: number;
+  unit?: string;
+};
+
 // 포트폴리오(PDF)에 실린 수치만 쓴다.
-const metrics = [
+const metrics: Metric[] = [
   {
     project: "MAIA",
     color: "#dd4c62",
@@ -66,7 +76,7 @@ const metrics = [
 ];
 
 function Services() {
-  const ref = useRef();
+  const ref = useRef<HTMLDivElement>(null);
   // 고정 px 여백(-200px)은 상하뿐 아니라 좌우에도 적용돼, 폭·높이 400px 이하 화면에서는
   // 판정 영역이 0이 되어 애니메이션이 시작되지 않을 수 있다. 화면 비율 기준으로 판정한다.
   const isInView = useInView(ref, { amount: 0.3 });

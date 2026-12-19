@@ -1,7 +1,21 @@
 import { useGLTF } from '@react-three/drei'
+import type { ThreeElements } from '@react-three/fiber'
+import type * as THREE from 'three'
+import type { GLTF } from 'three-stdlib'
 
-export function MugModel(props) {
-  const { nodes, materials } = useGLTF('/mugModel.glb')
+type MugGLTF = GLTF & {
+  nodes: {
+    Coffee_Coup_0: THREE.Mesh;
+    Lid_0: THREE.Mesh;
+  }
+  materials: {
+    Texture: THREE.Material;
+    material: THREE.Material;
+  }
+}
+
+export function MugModel(props: ThreeElements['group']) {
+  const { nodes, materials } = useGLTF('/mugModel.glb') as unknown as MugGLTF
   return (
     <group {...props} dispose={null}>
       <group rotation={[-Math.PI / 2, 0, 0]}>

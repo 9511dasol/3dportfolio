@@ -1,18 +1,25 @@
 import "./contact.css";
-import { useRef, useState } from "react";
-import { motion, useInView } from "motion/react";
+import { useRef, useState, type FormEvent } from "react";
+import { motion, useInView, type Variants } from "motion/react";
 import ContactSvg from "./ContactSvg";
 
 const EMAIL = "9511dasole@gmail.com";
 const GITHUB_URL = "https://github.com/9511dasol";
 const BLOG_URL = "https://velog.io/@9511dasol";
 
-// 메일은 서버 함수(api/contact.js)가 보낸다. 브라우저에는 메일 서비스 키가 없다.
+// 메일은 서버 함수(api/contact.ts)가 보낸다. 브라우저에는 메일 서비스 키가 없다.
 const CONTACT_ENDPOINT = "/api/contact";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const listVariant = {
+type Status = "idle" | "sending" | "success" | "error" | "unavailable" | "limited";
+type Field = "name" | "email" | "message";
+type FormValues = Record<Field, string>;
+type FormErrors = Partial<Record<Field, string>>;
+
+const FIELDS: Field[] = ["name", "email", "message"];
+
+const listVariant: Variants = {
   initial: {
     x: 100,
     opacity: 0,
@@ -27,8 +34,8 @@ const listVariant = {
   },
 };
 
-function validate({ name, email, message }) {
-  const errors = {};
+function validate({ name, email, message }: FormValues): FormErrors {
+  const errors: FormErrors = {};
   if (!name.trim()) errors.name = "이름을 입력해 주세요.";
   if (!email.trim()) errors.email = "이메일을 입력해 주세요.";
   else if (!EMAIL_PATTERN.test(email.trim()))
@@ -37,31 +44,47 @@ function validate({ name, email, message }) {
   return errors;
 }
 
+// 허니팟 칸 값. 칸이 없으면 빈 문자열.
+function readHoneypot(formEl: HTMLFormElement | null): string {
+  const field = formEl?.elements.namedItem("company");
+  return field instanceof HTMLInputElement ? field.value : "";
+}
+
+// 400 응답 본문의 error 문구만 꺼낸다.
+function readServerError(data: unknown): string {
+  if (typeof data === "object" && data !== null && "error" in data) {
+    return typeof data.error === "string" ? data.error : "";
+  }
+  return "";
+}
+
 function Contact() {
   // status: idle | sending | success | error | unavailable | limited
-  const [status, setStatus] = useState("idle");
+  const [status, setStatus] = useState<Status>("idle");
   const [serverMessage, setServerMessage] = useState("");
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<FormErrors>({});
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const ref = useRef();
-  const form = useRef();
+  const ref = useRef<HTMLDivElement>(null);
+  const form = useRef<HTMLFormElement>(null);
   const isSending = status === "sending";
 
-  const clearError = (field) =>
+  const clearError = (field: Field) =>
     setErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev));
 
-  const sendEmail = async (e) => {
+  const sendEmail = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (isSending) return;
 
     const nextErrors = validate({ name, email, message });
     setErrors(nextErrors);
-    const firstInvalid = ["name", "email", "message"].find((f) => nextErrors[f]);
+    const firstInvalid = FIELDS.find((f) => nextErrors[f]);
     if (firstInvalid) {
       setStatus("idle");
-      form.current?.querySelector(`[data-field="${firstInvalid}"]`)?.focus();
+      form.current
+        ?.querySelector<HTMLElement>(`[data-field="${firstInvalid}"]`)
+        ?.focus();
       return;
     }
 
@@ -76,7 +99,7 @@ function Contact() {
           email: email.trim(),
           message: message.trim(),
           // 허니팟: 사람은 볼 수 없는 칸이라 항상 비어 있다.
-          company: form.current?.elements.company?.value ?? "",
+          company: readHoneypot(form.current),
         }),
       });
 
@@ -97,8 +120,8 @@ function Contact() {
       }
       if (response.status === 400) {
         // 서버 검증 메시지는 사용자에게 그대로 보여 줘도 되는 문구다.
-        const data = await response.json().catch(() => null);
-        setServerMessage(typeof data?.error === "string" ? data.error : "");
+        const data: unknown = await response.json().catch(() => null);
+        setServerMessage(readServerError(data));
       }
       setStatus("error");
     } catch {

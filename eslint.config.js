@@ -60,6 +60,15 @@ export default [
     rules: {
       ...reactRules,
       "@typescript-eslint/no-unused-vars": "warn",
+      // JSX 속성은 TypeScript가 검사한다. three.js 요소 속성(position, geometry 등)을 오탐하므로 끈다.
+      "react/no-unknown-property": "off",
+    },
+  },
+  // 테스트와 api/ 서버 함수는 Node 전역(process 등)을 쓴다.
+  {
+    files: ["**/*.test.{ts,tsx}", "src/test/**", "api/**"],
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.node },
     },
   },
 ];

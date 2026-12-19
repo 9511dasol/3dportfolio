@@ -1,9 +1,15 @@
 import { useRef } from "react";
-import { motion, useInView } from "motion/react";
+import { motion, useInView, type Variants } from "motion/react";
 import "./skill.css";
 
+interface SkillGroup {
+  category: string;
+  main: string[];
+  exp: string[];
+}
+
 // 포트폴리오(PDF) '소개 & 핵심 기술'의 주력 / 경험 구분을 그대로 따른다.
-const skills = [
+const skills: SkillGroup[] = [
   {
     category: "Frontend",
     main: ["React", "Next.js", "TypeScript", "TanStack Query", "Zustand", "Tailwind CSS"],
@@ -41,7 +47,7 @@ const skills = [
   },
 ];
 
-const listVariants = {
+const listVariants: Variants = {
   initial: { opacity: 0, y: 30 },
   animate: {
     opacity: 1,
@@ -51,7 +57,7 @@ const listVariants = {
 };
 
 function Skill() {
-  const ref = useRef();
+  const ref = useRef<HTMLDivElement>(null);
   // 폰에서는 섹션이 화면보다 길어 비율(amount) 판정이 충족되지 않을 수 있어 여백으로 판정한다.
   const isInView = useInView(ref, { margin: "0px 0px -15% 0px", once: true });
 

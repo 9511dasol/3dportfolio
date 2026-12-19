@@ -1,7 +1,7 @@
 // 사이트 ⌘K 팔레트의 명령 목록과 검색. 검색 규칙은 lib/search/hangul.ts(초성 · 등급)를 같이 쓴다.
 
-import projects from "../../data/projects.json";
-import { CASE_IDS, casePath, isCaseId } from "../../data/cases/ids";
+import { CASE_IDS, casePath, isCaseId, type CaseId } from "../../data/cases/ids";
+import { PROJECTS, type MainProject, type Project } from "../../data/projects";
 import { matchText, type MatchGrade, type TextMatch } from "../../lib/search/hangul";
 
 export const CONTACT_EMAIL = "9511dasole@gmail.com";
@@ -27,23 +27,21 @@ export type CommandGroup = "프로젝트" | "이동" | "바로 실행";
 
 export const GROUP_ORDER: CommandGroup[] = ["프로젝트", "이동", "바로 실행"];
 
-interface ProjectEntry {
-  id: string;
-  title: string;
-  category: string;
-  stack: { name: string }[];
-}
+// 상세 페이지가 있는 프로젝트는 모두 대표·주요 프로젝트(main)다.
+type CaseProject = MainProject & { id: CaseId };
 
-const projectCommands: SiteCommand[] = (projects as ProjectEntry[])
-  .filter((project) => isCaseId(project.id))
-  .sort((a, b) => CASE_IDS.indexOf(a.id as never) - CASE_IDS.indexOf(b.id as never))
+const isCaseProject = (project: Project): project is CaseProject =>
+  project.tier === "main" && isCaseId(project.id);
+
+const projectCommands: SiteCommand[] = PROJECTS.filter(isCaseProject)
+  .sort((a, b) => CASE_IDS.indexOf(a.id) - CASE_IDS.indexOf(b.id))
   .map((project) => ({
     id: `project-${project.id}`,
     group: "프로젝트",
     label: project.title,
     hint: project.category,
     keywords: [project.category, ...project.stack.map((item) => item.name), "프로젝트", "상세"],
-    run: { type: "route", to: casePath(project.id as (typeof CASE_IDS)[number]) },
+    run: { type: "route", to: casePath(project.id) },
   }));
 
 const sectionCommands: SiteCommand[] = (
