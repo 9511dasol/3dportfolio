@@ -1,0 +1,1091 @@
+/* 외주 소개(/freelance) — 상세 페이지(projectDetail.css)와 같은 어두운 보라 · 분홍 포인트.
+   홈에서 넘어오면 홈의 contact.css(form · input · label 같은 태그 규칙)가 남아 있으므로,
+   폼 요소는 모두 클래스로 직접 꾸며 태그 규칙에 기대지도, 휘둘리지도 않게 한다. */
+
+.fl {
+  --fl-accent: #dd4c62;
+  /* 작은 분홍 글자용(배경 대비 4.5:1 이상)과 흰 글자를 얹는 버튼 배경용 */
+  --fl-accent-text: #f27a8e;
+  --fl-accent-soft: #ff9aab;
+  --fl-accent-btn: #c93d53;
+  --fl-accent-btn-hover: #b8344a;
+  --fl-text: rgba(255, 255, 255, 0.86);
+  --fl-muted: rgba(255, 255, 255, 0.66);
+  --fl-faint: rgba(255, 255, 255, 0.56);
+  --fl-line: rgba(255, 255, 255, 0.1);
+  --fl-card: rgba(255, 255, 255, 0.045);
+  --fl-width: 1120px;
+  --fl-pad: clamp(16px, 5vw, 40px);
+  /* 오른쪽 아래 고정 ⌘K 검색 버튼(최대 44px + 여백 20px) 높이만큼 페이지 끝에 비워 둔다 */
+  --fl-trigger-room: calc(84px + env(safe-area-inset-bottom, 0px));
+
+  min-height: 100vh;
+  color: var(--fl-text);
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* index.css의 전역 section 규칙(한 화면 높이 · 스냅)을 이 페이지에서는 풀어 준다 */
+.fl section {
+  height: auto;
+  scroll-snap-align: none;
+}
+
+.fl strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.flSrOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 상단 고정 바에 가려지지 않게(앵커 이동 · Tab 이동) */
+.flSection,
+.flMain a,
+.flMain button,
+.flMain input,
+.flMain select,
+.flMain textarea {
+  scroll-margin-top: 80px;
+}
+
+.flMain a,
+.flMain button {
+  scroll-margin-bottom: 72px; /* 고정 검색 버튼 위로 */
+}
+
+/* 입력칸은 더 넉넉히 — 초점이 간 칸(특히 여러 줄 내용 칸의 아랫부분)이 오른쪽 아래 고정 검색 버튼에 가리지 않게 */
+.flMain input,
+.flMain select,
+.flMain textarea {
+  scroll-margin-bottom: 120px;
+}
+
+.fl a:focus-visible,
+.fl button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.flMain:focus {
+  outline: none;
+}
+
+.flSkip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fff;
+  color: #12071f !important;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.flSkip:focus {
+  transform: none;
+}
+
+/* ── 상단 바 ── */
+.flTop {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(18, 7, 31, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--fl-line);
+}
+
+.flTopInner {
+  max-width: var(--fl-width);
+  margin: 0 auto;
+  padding: 4px var(--fl-pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.flHome,
+.flTopMail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.flHome {
+  min-width: 44px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+.flTopMail {
+  min-width: 0;
+  color: var(--fl-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .flTopMail:hover {
+    color: #fff;
+  }
+}
+
+/* ── 본문 공통 ── */
+.flMain {
+  max-width: var(--fl-width);
+  margin: 0 auto;
+  padding: 0 var(--fl-pad);
+}
+
+.flSection {
+  padding-top: clamp(64px, 9vw, 104px);
+}
+
+.flSectionHead {
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+
+.flEyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--fl-accent-text);
+  margin-bottom: 6px;
+}
+
+.flH2 {
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.3;
+  color: #fff;
+}
+
+.flH3 {
+  font-size: 18px;
+  line-height: 1.4;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+/* ── 버튼 ── */
+.flBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.flBtnPrimary {
+  background-color: var(--fl-accent-btn);
+  border-color: var(--fl-accent-btn);
+}
+
+.flBtnSmall {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.flBtnGhost {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--fl-text);
+}
+
+.flIcon {
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .flBtn:hover {
+    border-color: #fff;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .flBtnPrimary:hover {
+    background-color: var(--fl-accent-btn-hover);
+    border-color: var(--fl-accent-btn-hover);
+  }
+}
+
+/* 손가락으로 누르는 기기는 작은 버튼도 44px 이상 */
+@media (pointer: coarse) {
+  .flBtnSmall {
+    min-height: 44px;
+  }
+}
+
+/* ── 첫 화면 ── */
+.flHero {
+  padding: clamp(48px, 9vw, 112px) 0 0;
+}
+
+.flHeroEyebrow {
+  display: inline-flex;
+  padding: 4px 12px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: rgba(221, 76, 98, 0.12);
+  border: 1px solid rgba(221, 76, 98, 0.4);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--fl-accent-soft); /* 분홍 배경 칩 위에서도 4.5:1 이상 */
+}
+
+.flTitle {
+  text-wrap: balance;
+  font-size: clamp(32px, 6.4vw, 60px);
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: #fff;
+}
+
+.flTitlePart {
+  display: inline-block;
+}
+
+.flNoWrap {
+  white-space: nowrap;
+}
+
+.flSubtitle {
+  text-wrap: pretty; /* 마지막 줄에 한 낱말만 남지 않게(지원 브라우저만) */
+  margin-top: 20px;
+  max-width: 44em;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--fl-text);
+}
+
+.flHeroName {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--fl-faint);
+}
+
+.flHeroName::before {
+  content: "— ";
+}
+
+.flMetrics {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.flMetric {
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--fl-card);
+  border: 1px solid var(--fl-line);
+  border-top: 3px solid var(--fl-accent);
+  min-width: 0;
+}
+
+.flMetricValue {
+  font-size: clamp(24px, 2.8vw, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.3px;
+}
+
+.flMetricLabel {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--fl-muted);
+}
+
+.flHeroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* ── 대표 작업 ── */
+.flWorks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.flWork {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 18px;
+  background: var(--fl-card);
+  border: 1px solid var(--fl-line);
+  overflow: hidden;
+}
+
+.flWorkMedia {
+  aspect-ratio: 16 / 9;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--fl-line);
+  overflow: hidden;
+}
+
+.flWorkMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.flWorkBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  padding: 22px 24px 24px;
+}
+
+.flWorkTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  font-size: clamp(20px, 2.4vw, 24px);
+  line-height: 1.3;
+  color: #fff;
+}
+
+.flWorkTagline {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fl-accent-text);
+}
+
+.flWorkMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fl-faint);
+}
+
+.flWorkPeriod {
+  font-variant-numeric: tabular-nums;
+}
+
+.flPsr {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flPsrItem {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.flPsrItem dt {
+  display: inline-flex;
+  justify-content: center;
+  padding: 2px 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.flPsr-result dt {
+  background: rgba(221, 76, 98, 0.2);
+  color: var(--fl-accent-soft);
+}
+
+.flPsrItem dd {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.flPsr-result dd {
+  color: #fff;
+  font-weight: 600;
+}
+
+.flWorkLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+/* ── 맡길 수 있는 일 ── */
+.flServices {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.flService {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--fl-card);
+  border: 1px solid var(--fl-line);
+  min-width: 0;
+}
+
+.flService-main {
+  padding: clamp(24px, 3vw, 32px);
+  background: linear-gradient(150deg, rgba(221, 76, 98, 0.14), rgba(255, 255, 255, 0.035) 60%);
+  border-color: rgba(221, 76, 98, 0.32);
+}
+
+.flService-sub {
+  background: transparent;
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.flServiceTier {
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.flService-main .flServiceTier {
+  background: rgba(221, 76, 98, 0.22);
+  color: var(--fl-accent-soft);
+}
+
+.flServiceTitle {
+  font-size: 18px;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.flService-main .flServiceTitle {
+  font-size: clamp(21px, 2.6vw, 26px);
+}
+
+.flServiceDesc {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.flService-sub .flServiceDesc {
+  color: var(--fl-muted);
+}
+
+.flServiceBasis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--fl-line);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--fl-muted);
+}
+
+.flServiceBasisLabel {
+  font-weight: 700;
+  color: var(--fl-faint);
+}
+
+/* ── 일하는 방식 · 믿을 근거 ── */
+.flHow {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: start;
+}
+
+.flSteps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.flStep {
+  display: flex;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--fl-card);
+  border: 1px solid var(--fl-line);
+  min-width: 0;
+}
+
+.flStepNum {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.8;
+  color: var(--fl-accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.flStepText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.flStepTitle {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.flStepDesc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--fl-muted);
+}
+
+.flTrust {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.flTrustItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 0 14px 30px;
+  border-top: 1px solid var(--fl-line);
+}
+
+.flTrustItem:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.flTrustItem::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: calc(14px + 0.45em);
+  width: 14px;
+  height: 8px;
+  border-left: 2px solid var(--fl-accent);
+  border-bottom: 2px solid var(--fl-accent);
+  transform: rotate(-45deg);
+}
+
+.flTrustItem:first-child::before {
+  top: calc(4px + 0.45em);
+}
+
+.flTrustTitle {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.flTrustDesc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--fl-muted);
+}
+
+.flNote {
+  margin-top: 28px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(221, 76, 98, 0.3);
+  background: rgba(221, 76, 98, 0.08);
+  font-size: 15px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+/* ── 문의 ── */
+.flContact {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: start;
+}
+
+.flContactDesc {
+  font-size: 15px;
+  color: var(--fl-muted);
+}
+
+.flContactLinks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 20px;
+}
+
+.flContactLinks li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+}
+
+.flContactLabel {
+  min-width: 56px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fl-faint);
+}
+
+.flContactLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .flContactLinks a:hover {
+    text-decoration-color: var(--fl-accent);
+  }
+}
+
+/* 아래 폼 규칙은 홈의 contact.css 태그 규칙(form · input · textarea · label)을 모두 덮어쓴다 */
+.fl .flForm {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  padding: clamp(20px, 4vw, 32px);
+  border-radius: 20px;
+  background: var(--fl-card);
+  border: 1px solid var(--fl-line);
+}
+
+.flFieldRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.flField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fl .flLabel {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.fl .flInput {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  height: auto;
+  padding: 12px 16px;
+  /* 테두리는 카드 바탕 대비 3:1 이상(가장 밝은 바탕 #2f204e에서 약 3.5:1) */
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px; /* iOS Safari는 16px 미만 입력칸에 포커스하면 화면을 확대한다 */
+  line-height: 1.5;
+  box-shadow: none;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* 안내 글자는 입력칸 바탕 대비 4.5:1 이상(가장 밝은 바탕에서 약 5.4:1) */
+.fl .flInput::placeholder {
+  color: rgba(255, 255, 255, 0.62);
+  opacity: 1; /* Firefox 기본 투명도를 끈다 */
+}
+
+.fl .flTextarea {
+  min-height: 160px;
+  height: auto;
+  resize: vertical;
+}
+
+.flSelectWrap {
+  position: relative;
+}
+
+.flSelectWrap::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid rgba(255, 255, 255, 0.7);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.7);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.fl .flSelect {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+.fl .flSelect[data-empty="true"] {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* 펼친 목록은 운영체제가 그린다 — 밝은 바탕에 흰 글자가 되지 않게 색을 정해 둔다 */
+.fl .flSelect option {
+  background: #1d0f30;
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .fl .flInput:hover {
+    border-color: rgba(255, 255, 255, 0.55);
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.fl .flInput:focus {
+  border-color: var(--fl-accent);
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+/* 키보드 초점은 두께 있는 고리로 분명하게 */
+.fl .flInput:focus-visible {
+  box-shadow: 0 0 0 3px rgba(242, 122, 142, 0.45);
+}
+
+.fl .flInput[aria-invalid="true"] {
+  border-color: #ff8fa0;
+}
+
+.flFieldError,
+.flStatusError,
+.flStatusOk {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.flFieldError,
+.flStatusError {
+  color: #ff9aab;
+}
+
+.flStatusOk {
+  color: #8fe3b0;
+}
+
+.flFormStatus a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.flFormStatus:empty {
+  display: none;
+}
+
+.flFormFoot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.flSubmit {
+  min-width: 140px;
+}
+
+/* 보내는 중: disabled 대신 aria-disabled(초점이 버튼에 남는다). 눌러도 submit()이 무시한다 */
+.flSubmit[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+@media (hover: hover) {
+  .flBtnPrimary.flSubmit[aria-disabled="true"]:hover {
+    background-color: var(--fl-accent-btn);
+    border-color: var(--fl-accent-btn);
+  }
+}
+
+/* 허니팟 칸: 사람에게는 보이지 않고 봇만 채운다 */
+.flHoneypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ── 바닥 ── */
+.flFooter {
+  max-width: var(--fl-width);
+  margin: 0 auto;
+  padding: 56px var(--fl-pad) var(--fl-trigger-room);
+  font-size: 13px;
+  color: var(--fl-faint);
+}
+
+.flFooter a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fl-faint);
+}
+
+@media (hover: hover) {
+  .flFooter a:hover {
+    color: #fff;
+  }
+}
+
+/* ── 진입 애니메이션(움직임 줄이기 설정이면 끈다) ── */
+@media (prefers-reduced-motion: no-preference) {
+  .flHero {
+    animation: flRise 0.5s ease-out both;
+  }
+
+  .flMetric {
+    animation: flRise 0.5s ease-out both;
+  }
+
+  .flMetric:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+
+  .flMetric:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+}
+
+@keyframes flRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── 반응형 ── */
+@media (max-width: 1000px) {
+  .flHow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flSteps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .flWorks,
+  .flContact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flMetrics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .flMetric {
+    display: grid;
+    grid-template-columns: minmax(0, 11em) minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 18px;
+    padding: 16px 18px;
+  }
+
+  .flMetricLabel {
+    margin-top: 0;
+  }
+
+  .flSteps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .flServices,
+  .flFieldRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flMetric {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flWorkBody {
+    padding: 18px;
+  }
+
+  .flPsrItem {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .flPsrItem dt {
+    justify-self: start;
+    padding: 1px 10px;
+  }
+
+  .flPsrItem dd {
+    font-size: 15px;
+  }
+
+  .flTopMail {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .flSteps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 작은 화면 · 낮은 가로 화면: 첫 화면에 주 버튼(프로젝트 문의하기)이 보이도록 버튼을 핵심 수치 위로 올린다.
+   핵심 수치에는 초점 갈 곳이 없어 Tab 순서는 그대로다(읽는 순서만 수치 → 버튼). */
+@media (max-width: 640px), (max-height: 500px) and (orientation: landscape) {
+  .flHero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .flHeroEyebrow {
+    align-self: flex-start;
+  }
+
+  .flHeroActions {
+    order: 1;
+    margin-top: 20px;
+  }
+
+  .flMetrics {
+    order: 2;
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .flHero {
+    padding-top: 28px;
+  }
+
+  .flHeroEyebrow {
+    margin-bottom: 14px;
+  }
+
+  .flSubtitle {
+    margin-top: 14px;
+  }
+}
+
+/* 낮은 화면(가로로 든 휴대폰 등): 위 여백과 제목 크기를 줄인다 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .flHero {
+    padding-top: 20px;
+  }
+
+  .flHeroEyebrow {
+    margin-bottom: 10px;
+  }
+
+  .flTitle {
+    font-size: clamp(26px, 4.6vw, 40px);
+  }
+
+  .flSubtitle {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+
+  .flHeroName {
+    margin-top: 8px;
+  }
+
+  .flHeroActions {
+    margin-top: 14px;
+  }
+}
+
+/* 넓지만 낮은 화면(1280x720 노트북 등): 위 여백을 줄여 첫 화면에 버튼까지 들어오게 한다 */
+@media (min-width: 641px) and (max-height: 800px) and (min-height: 501px) {
+  .flHero {
+    padding-top: clamp(32px, 4vw, 56px);
+  }
+}

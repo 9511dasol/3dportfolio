@@ -1,5 +1,5 @@
 import { lazy, Suspense, useLayoutEffect, useRef, type ComponentType, type LazyExoticComponent, type ReactNode } from "react";
-import { Link, useNavigationType, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigationType, useParams } from "react-router-dom";
 import RichText from "../components/RichText";
 import { getAdjacentCases, getCase, type CaseStudy } from "../data/cases";
 import { casePath } from "../data/cases/ids";
@@ -36,6 +36,11 @@ const DEMOS: Record<CaseDemoId, { title: string; intro: string; Component: LazyE
 const DemoFallback = () => <div className="csDemoFallback" aria-busy="true" />;
 
 const PORTFOLIO_LIST = { pathname: "/", hash: "#portfolio" };
+
+// 외주 소개(/freelance)의 「자세히 보기」로 들어오면 router state { from: "freelance" }가 붙는다 —
+// 그때만 위쪽 「←」 링크가 외주 소개로 돌아간다. 그 밖에는 홈의 프로젝트 목록으로.
+const isFromFreelance = (state: unknown): boolean =>
+  typeof state === "object" && state !== null && "from" in state && state.from === "freelance";
 
 const ExternalIcon = () => (
   <svg className="csIcon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
@@ -93,6 +98,8 @@ const Section = ({
 const CaseView = ({ data }: { data: CaseStudy }) => {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const navigationType = useNavigationType();
+  const location = useLocation();
+  const fromFreelance = isFromFreelance(location.state);
   const { prev, next } = getAdjacentCases(data.id);
 
   useDocumentTitle(`${data.title} · ${SITE_NAME}`);
@@ -120,9 +127,15 @@ const CaseView = ({ data }: { data: CaseStudy }) => {
       </a>
       <header className="csTop">
         <nav className="csTopInner" aria-label="사이트">
-          <Link to={PORTFOLIO_LIST} className="csBack">
-            <span aria-hidden="true">←</span> 프로젝트 목록
-          </Link>
+          {fromFreelance ? (
+            <Link to="/freelance" state={{ restore: true }} className="csBack">
+              <span aria-hidden="true">←</span> 외주 소개로
+            </Link>
+          ) : (
+            <Link to={PORTFOLIO_LIST} className="csBack">
+              <span aria-hidden="true">←</span> 프로젝트 목록
+            </Link>
+          )}
           <Link to="/" className="csHome">
             한다솔
           </Link>
@@ -374,7 +387,7 @@ const CaseView = ({ data }: { data: CaseStudy }) => {
 
         <nav className="csPager" aria-label="다른 프로젝트">
           {prev ? (
-            <Link to={casePath(prev.id)} className="csPagerLink csPagerPrev" rel="prev">
+            <Link to={casePath(prev.id)} state={fromFreelance ? location.state : undefined} className="csPagerLink csPagerPrev" rel="prev">
               <span className="csPagerDir">
                 <span aria-hidden="true">←</span> 이전 프로젝트
               </span>
@@ -384,7 +397,7 @@ const CaseView = ({ data }: { data: CaseStudy }) => {
             <span />
           )}
           {next ? (
-            <Link to={casePath(next.id)} className="csPagerLink csPagerNext" rel="next">
+            <Link to={casePath(next.id)} state={fromFreelance ? location.state : undefined} className="csPagerLink csPagerNext" rel="next">
               <span className="csPagerDir">
                 다음 프로젝트 <span aria-hidden="true">→</span>
               </span>

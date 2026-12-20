@@ -4,9 +4,10 @@ import App from "../App";
 import ErrorBoundary from "../components/ErrorBoundary";
 import SiteCommand from "../components/command/SiteCommand";
 import { HOME_TITLE } from "../lib/pageMeta";
-import { loadNotFound, loadProjectDetail } from "./lazyPages";
+import { loadFreelance, loadNotFound, loadProjectDetail } from "./lazyPages";
 
 const ProjectDetail = lazy(loadProjectDetail);
+const Freelance = lazy(loadFreelance);
 const NotFound = lazy(loadNotFound);
 
 // 같은 탭 안에서 홈 → 상세 → 뒤로 가기 했을 때 홈의 스크롤 위치를 되돌리기 위한 값.
@@ -88,6 +89,7 @@ const AppRoutes = () => (
         <Routes>
           <Route path="/" element={<HomeRoute />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
+          <Route path="/freelance" element={<Freelance />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

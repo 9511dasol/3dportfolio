@@ -27,6 +27,8 @@ interface ContactValue {
   name: string;
   email: string;
   message: string;
+  /** 외주 문의(/freelance)에서만 온다. 없으면 일반 포트폴리오 문의 */
+  kind?: ContactKind;
 }
 
 type ContactResult =
@@ -36,6 +38,23 @@ type ContactResult =
 type RateLimitResult = { ok: true } | { ok: false; retryAfter: number };
 
 const LIMITS = { name: 50, email: 120, message: 2000 };
+
+/**
+ * 외주 문의 폼(src/data/freelance.ts의 FREELANCE_KINDS)의 작업 종류. 이 목록에 있는 값만 받는다 —
+ * 메일 제목에 그대로 들어가므로 자유 입력을 받지 않는다(헤더 주입 · 스팸 제목 방지).
+ */
+export const CONTACT_KINDS = [
+  "관리자 · 대시보드",
+  "AI · 업무 자동화",
+  "MVP · 웹 서비스",
+  "웹사이트 · 랜딩페이지",
+  "기타",
+] as const;
+
+export type ContactKind = (typeof CONTACT_KINDS)[number];
+
+const isContactKind = (value: unknown): value is ContactKind =>
+  typeof value === "string" && (CONTACT_KINDS as readonly string[]).includes(value);
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
@@ -89,7 +108,13 @@ export function validateContact(input: unknown): ContactResult {
   if (message.length < 2 || message.length > LIMITS.message) {
     return { error: `내용은 2~${LIMITS.message}자로 입력해 주세요.` };
   }
-  return { value: { name: name.replace(/[\r\n]+/g, " "), email, message } };
+  const value: ContactValue = { name: name.replace(/[\r\n]+/g, " "), email, message };
+  // kind는 선택 항목이다. 보냈다면 목록에 있는 값과 글자 하나까지 같아야 한다.
+  if (body.kind !== undefined) {
+    if (!isContactKind(body.kind)) return { error: "작업 종류를 목록에서 골라 주세요." };
+    value.kind = body.kind;
+  }
+  return { value };
 }
 
 export default async function handler(req: ContactRequest, res: ContactResponse): Promise<unknown> {
@@ -141,9 +166,11 @@ export default async function handler(req: ContactRequest, res: ContactResponse)
         from: process.env.CONTACT_FROM || "Portfolio <onboarding@resend.dev>",
         to: [to],
         reply_to: value.email,
-        subject: `[포트폴리오 문의] ${value.name}`,
+        subject: value.kind ? `[외주 문의 · ${value.kind}] ${value.name}` : `[포트폴리오 문의] ${value.name}`,
         // HTML 이 아니라 text 로 보낸다 — 입력값을 이스케이프할 일이 없다.
-        text: `보낸 사람: ${value.name} <${value.email}>\n\n${value.message}`,
+        text: value.kind
+          ? `보낸 사람: ${value.name} <${value.email}>\n작업 종류: ${value.kind}\n\n${value.message}`
+          : `보낸 사람: ${value.name} <${value.email}>\n\n${value.message}`,
       }),
       signal: AbortSignal.timeout(10_000),
     });

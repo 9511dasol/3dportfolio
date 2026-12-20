@@ -1,6 +1,8 @@
 // @vitest-environment node
 // 서버 함수라 브라우저 전역 없이(node 환경) 돌린다. 공용 src/test/setup.ts 는 DOM 전역을 typeof 로 확인해 node 에서도 안전하다.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+// 작업 종류 목록은 상태가 없어 매 테스트 새로 불러올 필요가 없다(it.each 이름에 쓴다).
+import { CONTACT_KINDS } from "./contact";
 
 type Handler = typeof import("./contact").default;
 type Validate = typeof import("./contact").validateContact;
@@ -201,6 +203,60 @@ describe("POST /api/contact", () => {
     const res = makeRes();
     await handler(post(VALID), res);
     expect(res.statusCode).toBe(502);
+  });
+
+  describe("작업 종류(kind) — 외주 문의", () => {
+    it("목록에 있는 kind면 제목에 [외주 문의 · 종류]를, 본문에 작업 종류 줄을 넣는다", async () => {
+      const res = makeRes();
+      await handler(post({ ...VALID, kind: "AI · 업무 자동화" }), res);
+      expect(res.statusCode).toBe(200);
+      const init = fetchMock.mock.calls[0][1] as RequestInit;
+      const sent = JSON.parse(init.body as string) as Record<string, unknown>;
+      expect(sent.subject).toBe("[외주 문의 · AI · 업무 자동화] 홍길동");
+      expect(sent.text).toBe(
+        "보낸 사람: 홍길동 <hong@example.com>\n작업 종류: AI · 업무 자동화\n\n안녕하세요, 문의드립니다.",
+      );
+      expect(sent.reply_to).toBe("hong@example.com");
+    });
+
+    it.each(CONTACT_KINDS)("'%s'를 받는다", (kind) => {
+      expect(validateContact({ ...VALID, kind }).value?.kind).toBe(kind);
+    });
+
+    it.each([
+      ["목록에 없는 값", "쇼핑몰"],
+      ["빈 문자열", ""],
+      ["가운뎃점 대신 다른 점", "AI ・ 업무 자동화"],
+      ["앞뒤 공백", " 기타 "],
+      ["줄바꿈으로 헤더 주입 시도", "기타\r\nBcc: x@y.com"],
+      ["문자열이 아닌 값", 3],
+      ["null", null],
+    ])("%s이면 400과 한국어 오류를 돌려주고 메일을 보내지 않는다", async (_label, kind) => {
+      const res = makeRes();
+      await handler(post({ ...VALID, kind }), res);
+      expect(res.statusCode).toBe(400);
+      expect(res.body).toEqual({ error: "작업 종류를 목록에서 골라 주세요." });
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it("kind가 없으면 예전과 같은 제목 · 본문으로 보내고 kind를 결과에 넣지 않는다", async () => {
+      expect(validateContact(VALID).value).not.toHaveProperty("kind");
+      const res = makeRes();
+      await handler(post(VALID), res);
+      expect(res.statusCode).toBe(200);
+      const init = fetchMock.mock.calls[0][1] as RequestInit;
+      const sent = JSON.parse(init.body as string) as Record<string, unknown>;
+      expect(sent.subject).toBe("[포트폴리오 문의] 홍길동");
+      expect(sent.text).toBe("보낸 사람: 홍길동 <hong@example.com>\n\n안녕하세요, 문의드립니다.");
+    });
+
+    it("kind가 있어도 이름의 줄바꿈은 제목에 들어가기 전에 공백이 된다", async () => {
+      await handler(post({ ...VALID, name: "홍\r\nBcc: x@y.com", kind: "기타" }), makeRes());
+      const init = fetchMock.mock.calls[0][1] as RequestInit;
+      const subject = JSON.parse(init.body as string).subject as string;
+      expect(subject).toBe("[외주 문의 · 기타] 홍 Bcc: x@y.com");
+      expect(subject).not.toMatch(/[\r\n]/);
+    });
   });
 
   describe("요청 상한", () => {

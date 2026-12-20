@@ -2,6 +2,8 @@
 // 홈 카드의 '자세히 보기'에 마우스를 올리거나 포커스하면 미리 받아 둔다.
 export const loadProjectDetail = () => import("../pages/ProjectDetail");
 export const loadNotFound = () => import("../pages/NotFound");
+// 외주 소개(/freelance)도 따로 받는다. 홈 · 메뉴 · ⌘K에서 걸지 않고 링크로만 공유하므로 미리 받지 않는다.
+export const loadFreelance = () => import("../pages/Freelance");
 
 export const preloadProjectDetail = (): void => {
   loadProjectDetail().catch(() => {

@@ -108,6 +108,11 @@ describe.each(CASE_LIST.map((data) => [data.id, data] as const))("상세 데이�
 
 // 이 파일 자체에 걸리지 않게 금지어를 유니코드 이스케이프로 적는다(테스트 파일은 검사에서 뺀다)
 const FORBIDDEN = ["\uCC3D\uC5C5", "\uBAA8\uB450\uC758"];
+// 예외 하나: 프리랜서 소개(/freelance)에는 모두의 창업 2기 참여를 한 줄로 표시하기로 사용자가 결정(2026-12-21).
+// 홈 · 상세 · 회사용 자료에는 계속 금지. src/data/freelance.ts의 그 한 줄(아래 문구)만 빼고 검사한다 —
+// 같은 파일이라도 다른 곳에 금지어가 있으면 걸린다. (테스트 파일 Freelance.test.tsx는 원래 검사 대상이 아니다.)
+const ALLOWED_IN_FREELANCE = "\uBAA8\uB450\uC758 \uCC3D\uC5C5 2\uAE30 \uC120\uC815 \u00B7 1\uB77C\uC6B4\uB4DC \uCC38\uC5EC";
+const FREELANCE_DATA = join(SRC_DIR, "data", "freelance.ts");
 
 describe("금지어", () => {
   it("src 아래 모든 소스 · 스타일 · 데이터와 index.html 어디에도 금지어가 없다", () => {
@@ -121,7 +126,8 @@ describe("금지어", () => {
     expect(files.some((file) => file.endsWith(join("src", "data", "projects.ts")))).toBe(true);
     expect(files.some((file) => file.endsWith(join("src", "App.tsx")))).toBe(true);
     const found = files.flatMap((file) => {
-      const text = readFileSync(file, "utf8");
+      const raw = readFileSync(file, "utf8");
+      const text = file === FREELANCE_DATA ? raw.split(ALLOWED_IN_FREELANCE).join("") : raw;
       return FORBIDDEN.filter((word) => text.includes(word)).map((word) => `${file}: ${word}`);
     });
     expect(found).toEqual([]);
