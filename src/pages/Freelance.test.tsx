@@ -56,6 +56,15 @@ describe("Freelance 페이지", () => {
     expect(document.title).toBe(FREELANCE_TITLE);
   });
 
+  it("하단 포트폴리오 링크는 홈을 새 창으로 연다", () => {
+    renderPage();
+    const link = screen.getByRole("link", { name: /한다솔 · 프론트엔드 · 백엔드 개발자 포트폴리오/ });
+    expect(link).toHaveAttribute("href", "/");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(link).toHaveTextContent("(새 창)");
+  });
+
   it("대표 작업 카드 4개가 이미지 · 서비스 링크 · 상세 링크를 갖는다", () => {
     renderPage();
     const cards = screen.getAllByRole("article");

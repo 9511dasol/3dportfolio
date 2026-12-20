@@ -573,7 +573,12 @@ const Freelance = () => {
       </main>
 
       <footer className="flFooter">
-        <Link to="/">한다솔 · 프론트엔드 · 백엔드 개발자 포트폴리오</Link>
+        {/* 의뢰인이 외주 소개를 보던 창은 그대로 두고, 전체 포트폴리오는 새 창으로 연다 */}
+        <a href="/" target="_blank" rel="noopener noreferrer">
+          한다솔 · 프론트엔드 · 백엔드 개발자 포트폴리오
+          <ExternalIcon />
+          <NewTab />
+        </a>
       </footer>
     </div>
   );
